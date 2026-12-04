@@ -383,6 +383,21 @@
     box-shadow: 3px 3px 0 0 #262629; cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
+.cp-brut .tour-listen {
+    position: absolute; left: 14px; bottom: 14px;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+    font: inherit; font-size: 0.85rem; font-weight: 700;
+    color: var(--cp-ink-fixed); background: #fffdf6;
+    border: 2px solid #262629; border-radius: 999px;
+    box-shadow: 3px 3px 0 0 #262629; cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.cp-brut .tour-listen svg { width: 18px; height: 18px; fill: #262629; }
+.cp-brut .tour-listen[aria-pressed="true"] { background: var(--cp-butter); }
+.cp-brut .tour-listen:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 #262629; }
+.cp-brut .tour-listen:active { transform: translate(3px, 3px); box-shadow: none; }
+.cp-brut .tour-film video { cursor: pointer; }
 .cp-brut .tour-toggle:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 #262629; }
 .cp-brut .tour-toggle:active { transform: translate(3px, 3px); box-shadow: none; }
 .cp-brut .tour-toggle[aria-pressed="true"] .tour-toggle-pause,
@@ -449,9 +464,12 @@
     .cp-brut .tour-tabs .sc-icon svg { width: 18px; height: 18px; }
     .cp-brut .tour-more { grid-template-columns: 1fr; }
     .cp-brut .tour-toggle { right: 8px; bottom: 8px; font-size: 0.78rem; padding: 0.25rem 0.7rem; }
+    .cp-brut .tour-listen { left: 8px; bottom: 8px; font-size: 0.78rem; padding: 0.25rem 0.7rem 0.25rem 0.55rem; }
+    .cp-brut .tour-listen svg { width: 15px; height: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .cp-brut .tour-toggle:hover, .cp-brut .tour-toggle:active { transform: none; }
+    .cp-brut .tour-toggle:hover, .cp-brut .tour-toggle:active,
+    .cp-brut .tour-listen:hover, .cp-brut .tour-listen:active { transform: none; }
     .cp-brut .tour-progress { display: none; }
 }
 
