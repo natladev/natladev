@@ -466,7 +466,7 @@
 }
 .cp-brut .sec-kicker-icon {
     display: grid; place-items: center; width: 34px; height: 34px;
-    background: var(--cp-card); border: var(--cp-border); border-color: #262629; border-radius: 50%;
+    background: #fffdf6; border: var(--cp-border); border-color: #262629; border-radius: 50%;
 }
 .cp-brut .sec-kicker-icon svg { width: 18px; height: 18px; fill: #262629; }
 
