@@ -240,7 +240,7 @@
     // Read aloud, as in ClearPage: the page is spoken block by block with the
     // device's own voices, and the block being read is highlighted.
     const speech = window.speechSynthesis;
-    const reader = { state: 'idle', blocks: [], index: 0, run: 0 };
+    const reader = { state: 'idle', blocks: [], index: 0, run: 0, tabsDone: new Set() };
     let playBtn = null, stopBtn = null, barPlay = null, readBar = null;
     let selectingTab = false;
 
@@ -248,7 +248,11 @@
     // each stretch of text belongs to the nearest box around it (a paragraph,
     // a heading, a list item, a card, a button), so nothing is left out for
     // being marked up differently.
-    const UNREAD = '.prefs-panel, .prefs-banner, .read-bar, nav, video, script, style, noscript, [aria-hidden="true"], [hidden]';
+    const UNREAD = '.prefs-panel, .prefs-banner, .read-bar, nav, video, script, style, noscript, [aria-hidden="true"], [hidden], [data-unread]';
+    // A film or a picture is read by its description.
+    const textOf = el => (el.matches('video, img')
+        ? (el.getAttribute('aria-label') || el.getAttribute('alt') || '')
+        : el.innerText).trim();
     function readableBlocks() {
         const scope = document.querySelector('main') || document.body;
         const found = [];
@@ -274,6 +278,13 @@
             const el = wraps ? f.inline : f.box;
             if (el && blocks.indexOf(el) < 0 && el.innerText.trim()) blocks.push(el);
         });
+        // Films and pictures with a description join in, in page order.
+        scope.querySelectorAll('video[aria-label], img[alt]').forEach(m => {
+            if (!textOf(m) || (m.parentElement && m.parentElement.closest(UNREAD))) return;
+            if (m.getAttribute('aria-hidden') === 'true' || !m.offsetParent) return;
+            blocks.push(m);
+        });
+        blocks.sort((a, b) => a === b ? 0 : (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
         return blocks;
     }
 
@@ -304,21 +315,40 @@
         const run = reader.run;
         let el = reader.blocks[reader.index];
         if (!el) return stopReading();
-        // A feature tab only shows its description once selected: select it,
-        // so the whole of it is read and its screen is the one on show.
+        // A tab is read with what it opens: select it, then read its own text
+        // and right after it the panel it controls, before the next tab.
         const tab = el.closest('[role="tab"]');
-        if (tab && tab.getAttribute('aria-selected') !== 'true') {
-            selectingTab = true;
-            tab.click();
-            selectingTab = false;
-            reader.blocks = readableBlocks();
-            reader.index = reader.blocks.findIndex(block => tab.contains(block));
+        if (tab && !reader.tabsDone.has(tab)) {
+            reader.tabsDone.add(tab);
+            if (tab.getAttribute('aria-selected') !== 'true') {
+                selectingTab = true;
+                tab.click();
+                selectingTab = false;
+            }
+            const all = readableBlocks();
+            const inTab = all.filter(b => tab.contains(b));
+            const panel = document.getElementById(tab.getAttribute('aria-controls') || '');
+            const said = inTab.map(textOf);
+            const inPanel = panel ? all.filter(b => panel.contains(b) && !tab.contains(b)) : [];
+            const rest = all.filter(b => inTab.indexOf(b) < 0 && inPanel.indexOf(b) < 0);
+            const before = rest.filter(b => b.compareDocumentPosition(tab) & Node.DOCUMENT_POSITION_FOLLOWING);
+            const after = rest.filter(b => before.indexOf(b) < 0);
+            // A panel that repeats the tab's title doesn't say it twice.
+            reader.blocks = before.concat(inTab, inPanel.filter(b => said.indexOf(textOf(b)) < 0), after);
+            reader.index = before.length;
             el = reader.blocks[reader.index];
             if (!el) return stopReading();
         }
+        // A closed answer is opened, so it's read after its question.
+        const details = el.closest('summary') && el.closest('details');
+        if (details && !details.open) {
+            details.open = true;
+            reader.blocks = readableBlocks();
+            reader.index = Math.max(0, reader.blocks.indexOf(el));
+        }
         showReading(el);
         const lang = (root.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
-        const utterance = new SpeechSynthesisUtterance(el.innerText.trim());
+        const utterance = new SpeechSynthesisUtterance(textOf(el));
         utterance.lang = { en: 'en-US', es: 'es-ES', de: 'de-DE', zh: 'zh-CN' }[lang] || lang;
         const voice = voiceFor(lang);
         if (voice) utterance.voice = voice;
@@ -346,6 +376,7 @@
     function readFrom(index) {
         reader.run += 1;
         speech.cancel();
+        reader.tabsDone = new Set();
         reader.index = index;
         reader.state = 'playing';
         speakNext();
@@ -386,6 +417,7 @@
         } else {
             speech.cancel();
             reader.run += 1;
+            reader.tabsDone = new Set();
             reader.blocks = readableBlocks();
             // Start with what is on screen, not from the top of a long page.
             const first = reader.blocks.findIndex(el => el.getBoundingClientRect().bottom > 80);

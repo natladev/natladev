@@ -129,8 +129,8 @@
             <div class="tour">
                 <div class="devices-film tour-film">
                     <video id="tourVideo" data-tour="tour" muted playsinline loop preload="metadata" width="1920" height="1080" poster="assets/clearpage/video/tour-en.jpg" src="assets/clearpage/video/tour-en.mp4" aria-label="ClearPage on an iPhone, an iPad and an iPhone Duo at the same time, chapter by chapter: a scanned page, a comic, the reading ruler and word by word, a word read aloud, three reading styles, math, and My texts. The Duo opens, half-opens and closes along the way." data-i18n-aria="cp.tour.alt"></video>
-                    <button type="button" class="tour-listen" id="tourListen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><span data-i18n="cp.tour.listen">Describe aloud</span></button>
-                    <button type="button" class="tour-toggle" id="tourToggle" aria-pressed="false"><span class="tour-toggle-pause" data-i18n="cp.tour.pause">Pause</span><span class="tour-toggle-play" data-i18n="cp.tour.play">Play</span></button>
+                    <button type="button" class="tour-listen" id="tourListen" data-unread aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><span data-i18n="cp.tour.listen">Describe aloud</span></button>
+                    <button type="button" class="tour-toggle" id="tourToggle" data-unread aria-pressed="false"><span class="tour-toggle-pause" data-i18n="cp.tour.pause">Pause</span><span class="tour-toggle-play" data-i18n="cp.tour.play">Play</span></button>
                 </div>
                 <div class="tour-tabs" role="tablist" aria-label="Features" data-i18n-aria="cp.snav.feat">
                 <button type="button" role="tab" aria-selected="true" aria-controls="tourCaption" data-chapter="0">
@@ -419,7 +419,7 @@
     <script src="translations.js?v=36"></script>
     <script src="i18n.js?v=4"></script>
     <script src="script.js?v=9"></script>
-    <script src="prefs.js?v=13" defer></script>
+    <script src="prefs.js?v=14" defer></script>
     <script>
     // App screenshots follow the site language (assets/clearpage/v2/<lang>/).
     (function () {
