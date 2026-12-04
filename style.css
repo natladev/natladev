@@ -1851,12 +1851,53 @@ button:focus-visible {
 }
 .devices-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #f5e9cc; }
 
+/* The eight App Store pictures, in the visitor's language */
+.store-gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 210px;
+    gap: 1rem;
+    margin: 2rem 0 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+}
+.store-gallery li { scroll-snap-align: center; }
+.store-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 760px) {
+    .store-gallery { grid-auto-columns: min(190px, 56vw); }
+}
+
+/* A short thank-you under the 4.0 heading */
+.dedication {
+    max-width: 680px;
+    margin: 0 0 2.25rem;
+    padding: 0.2rem 0 0.2rem 1.15rem;
+    border-left: 3px solid var(--accent);
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+@media (max-width: 760px) { .dedication { margin-bottom: 1.75rem; } }
+
 /* The video tour beside the project card on the home page */
 .work-grid:has(.work-video) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .work-video .watch-phone { width: min(220px, 62vw); }
 @media (max-width: 760px) {
     .work-grid:has(.work-video) { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The devices film beside the ClearPage card */
+.work-grid.work-grid-clearpage:has(.work-video-wide) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+@media (max-width: 800px) { .work-grid.work-grid-clearpage:has(.work-video-wide) { grid-template-columns: minmax(0, 1fr); } }
 
 /* Video tour, framed like a phone */
 .watch-phone {

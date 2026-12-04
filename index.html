@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="iOS developer and AI researcher using tech to help people, with free, privacy-first accessibility apps like ClearPage, for dyslexia and dyscalculia.">
+    <meta name="description" content="iOS developer and AI researcher using tech to help people, with free, privacy-first accessibility apps like ClearPage, for dyslexia, dyscalculia and CVI.">
     <title>Natalia Andrzejewski | iOS Developer & AI Researcher</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Natalia Andrzejewski | iOS Developer & AI Researcher">
-    <meta property="og:description" content="iOS developer and AI researcher using tech to help people, with free, privacy-first accessibility apps like ClearPage, for dyslexia and dyscalculia.">
+    <meta property="og:description" content="iOS developer and AI researcher using tech to help people, with free, privacy-first accessibility apps like ClearPage, for dyslexia, dyscalculia and CVI.">
     <meta property="og:url" content="https://natladev.com/">
     <meta property="og:image" content="https://natladev.com/nat.jpg">
     <meta name="twitter:card" content="summary">
-    <link rel="stylesheet" href="style.css?v=25">
+    <link rel="stylesheet" href="style.css?v=29">
     <script>(function(){try{var p=JSON.parse(localStorage.getItem('natladev-prefs')||'{}');var d=document.documentElement,t=p.theme;d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(p.font)d.dataset.font=p.font;if(p.textsize)d.dataset.textsize=p.textsize;if(p.spacing)d.dataset.spacing=p.spacing;if(p.tint){d.dataset.tint=p.tint;d.dataset.theme='light';}}catch(e){}})();</script>
     <script type="application/ld+json">
     {
@@ -92,7 +92,7 @@
     <section id="work" class="section has-glow">
         <div class="container">
             <h2 data-i18n="home.work.h2">Projects</h2>
-            <div class="work-grid">
+            <div class="work-grid work-grid-clearpage">
                 <a href="clearpage.html" class="work-card work-card-link proj-card accent-amber">
                     <div class="proj-head">
                         <img class="proj-icon" src="assets/clearpage/icon1024-light.png" alt="ClearPage app icon" width="60" height="60">
@@ -104,7 +104,7 @@
                             </span>
                         </div>
                     </div>
-                    <p data-i18n-html="home.work.clearpage.p"><em>Removing barriers, not fixing deficits.</em> Dyslexia is a formatting problem, not a reading problem. Snap a photo or screenshot, and ClearPage re-renders text in your layout, your spacing, your typeface, your colors, and decodes the math symbols dyscalculia makes hard. Free, offline, on-device OCR in English, Spanish, German, and Simplified Chinese.</p>
+                    <p data-i18n-html="home.work.clearpage.p"><em>Removing barriers, not fixing deficits.</em> Dyslexia is a formatting problem, not a reading problem. Snap a photo, a screenshot or a PDF, and ClearPage re-renders text in your layout, your spacing, your typeface, your colors, and decodes the math symbols dyscalculia makes hard. It reads pages aloud, keeps your place, and can show one word at a time on a page in a single calm color, for readers with CVI. Free, needs no internet, with on-device OCR in English, Spanish, German, and Simplified Chinese.</p>
                     <span class="proj-cta" data-i18n="home.work.clearpage.cta">Learn more →</span>
                     <div class="tags">
                         <span>iOS</span>
@@ -113,10 +113,8 @@
                         <span>Privacy</span>
                     </div>
                 </a>
-                <div class="work-video">
-                    <div class="watch-phone">
-                        <video data-tour="overview" controls muted playsinline preload="none" width="540" height="1170" poster="assets/clearpage/video/overview-en.jpg" src="assets/clearpage/video/overview-en.mp4" aria-label="A short video tour of ClearPage on an iPhone" data-i18n-aria="cp.watch.aria"></video>
-                    </div>
+                <div class="work-video work-video-wide">
+                    <video data-tour="devices" controls muted playsinline preload="none" width="1920" height="1080" poster="assets/clearpage/video/devices-en.jpg" src="assets/clearpage/video/devices-en.mp4" aria-label="ClearPage shown side by side on an iPad, an iPhone and an iPhone Duo" data-i18n-aria="home.work.cp.videoAria"></video>
                 </div>
             </div>
             <div class="work-grid work-grid-ornivox">
@@ -218,9 +216,9 @@
         </div>
     </footer>
 
-    <script src="translations.js?v=19"></script>
+    <script src="translations.js?v=35"></script>
     <script src="i18n.js?v=4"></script>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=9"></script>
     <script src="prefs.js?v=13" defer></script>
 </body>
 </html>

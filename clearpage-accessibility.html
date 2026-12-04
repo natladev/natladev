@@ -6,7 +6,7 @@
     <meta name="description" content="How the ClearPage iOS app supports accessibility: reading profiles, color-anchored letters, Read Aloud, VoiceOver, Dynamic Type, and supported languages (English, Spanish, German, Simplified Chinese).">
     <title>ClearPage Accessibility | Natalia Andrzejewski</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="style.css?v=24">
+    <link rel="stylesheet" href="style.css?v=29">
     <script>(function(){try{var p=JSON.parse(localStorage.getItem('natladev-prefs')||'{}');var d=document.documentElement,t=p.theme;d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(p.font)d.dataset.font=p.font;if(p.textsize)d.dataset.textsize=p.textsize;if(p.spacing)d.dataset.spacing=p.spacing;if(p.tint){d.dataset.tint=p.tint;d.dataset.theme='light';}}catch(e){}})();</script>
 </head>
 <body>
@@ -38,21 +38,30 @@
         <div class="container">
             <h2 data-i18n="cpa.title">ClearPage Accessibility</h2>
             <div class="about-content">
-                <p><em data-i18n="cpa.updated">Last updated: June 24, 2026 · Applies to the ClearPage app for iPhone and iPad.</em></p>
+                <p><em data-i18n="cpa.updated">Last updated: December 4, 2026 · Applies to ClearPage 4.0 for iPhone and iPad.</em></p>
 
-                <p data-i18n="cpa.intro">ClearPage is an accessibility tool first. It re-renders text — from a photo, screenshot, PDF, pasted text, or the live camera — into a layout shaped for dyslexic and dyscalculic readers, and it works alongside the accessibility features built into iPhone and iPad. This page explains what's supported, how to turn each feature on, which languages are covered, and where support has limits. Everything runs on your device; nothing you read is uploaded.</p>
+                <p data-i18n="cpa.intro">ClearPage is an accessibility tool first. It re-renders text — from a photo, screenshot, PDF, pasted text, or the live camera — into a layout shaped for dyslexic and dyscalculic readers, and, since 4.0, for readers with CVI (cerebral visual impairment) and low vision. It works alongside the accessibility features built into iPhone and iPad. This page explains what's supported, how to turn each feature on, which languages are covered, and where support has limits. Everything runs on your device; nothing you read is uploaded.</p>
 
                 <h3 data-i18n="cpa.s1.h">Your reading profile</h3>
                 <p data-i18n="cpa.s1.p">A 30-second calibration asks which sample feels easiest to read and builds a profile from your answers: letter spacing, line height, text size, a dyslexia-friendly typeface (OpenDyslexic is included), and a low-stimulus background tint. The profile styles the whole app, including the Home Screen icon. You can redo the calibration or adjust any value at any time in Settings.</p>
 
                 <h3 data-i18n="cpa.s2.h">Letters and math symbols that stay put</h3>
-                <p data-i18n="cpa.s2.p">Confusable letters (b, d, p, q) are anchored in consistent colors so they stop flipping, and 35 confusable math symbols (such as ∈, ⊂, ℝ, ≤) are color-anchored too. Tap any math symbol for a plain-language meaning card. You can change which letters are anchored, and to which colors, in Settings — useful if you also have a color-vision difference.</p>
+                <p data-i18n="cpa.s2.p">Confusable letters (b, d, p, q) are anchored in consistent colors so they stop flipping, and the confusable math symbols (such as ∈, ⊂, ℝ, ≤) are color-anchored too. Tap any math symbol for a plain-language meaning card. You can change which letters are anchored, and to which colors, in Settings — useful if you also have a color-vision difference.</p>
 
                 <h3 data-i18n="cpa.s3.h">Read Aloud</h3>
                 <p data-i18n="cpa.s3.p">On-device speech reads the recognized text with word-by-word highlighting and automatic language detection, and a Live Activity lets you follow along from the Lock Screen. Start it from the reader's Read Aloud control. Voices use the system speech engine, so any voices you've added in Settings → Accessibility → Spoken Content are available.</p>
 
                 <h3 data-i18n="cpa.s4.h">Reading ruler and focus</h3>
-                <p data-i18n="cpa.s4.p">A draggable reading ruler dims the surrounding lines so your eyes keep their place, and Live camera mode offers an optional focus band while you read. Both are toggled in the reader.</p>
+                <p data-i18n="cpa.s4.p">A draggable reading ruler dims the surrounding lines so your eyes keep their place, and Live camera mode offers an optional focus band while you read. Both are toggled in the reader. Two arrow buttons move the ruler one line at a time, dragging it scrolls the text, and Read Aloud starts from the line the ruler is on. You can dim the rest of the page in black, blue, yellow or a color of your own, all the way down to fully dark, or not dim it at all. Tapping a word opens the enlarged word card, with the word split into syllables, without losing the line.</p>
+
+                <h3 data-i18n="cpa.s4b.h">Word by word, and CVI</h3>
+                <p data-i18n="cpa.s4b.p">Under the ruler settings, What the ruler shows offers Word by word: the words move up in a column with the current word in the middle, the whole page takes one calm color, and you choose the text color yourself. There is nothing else on the screen. From there, Read on by itself moves the words at a pace you set, and Follow my voice moves them as you read aloud, using on-device speech recognition. You can also hide the reader's buttons for a page with nothing on it but the text. These were built with CVI in mind, and they help dyslexic readers too.</p>
+
+                <h3 data-i18n="cpa.s4c.h">Pages that keep their pictures</h3>
+                <p data-i18n="cpa.s4c.p">Scans, PDFs and comics can be read with their pictures instead of as text alone: turn on Keep Images in the reader and the page comes part by part, so a picture and the text that belongs with it stay together. Comics go one speech bubble at a time, each bubble set in your own typeface and spacing.</p>
+
+                <h3 data-i18n="cpa.s4d.h">Coming back to a text</h3>
+                <p data-i18n="cpa.s4d.p">Tap the bookmark in the reader to keep a text. My texts shows how far you got in each one and opens it exactly where you stopped, so a bad reading day costs you nothing. Texts can be renamed, and swiped away when you are done with them. If you switch iCloud sync on, the same place carries to your other devices.</p>
 
                 <h3 data-i18n="cpa.s5.h">VoiceOver and system accessibility</h3>
                 <p data-i18n="cpa.s5.p">Every control is labeled for VoiceOver, in the main app and in the Share and Action extensions. Reduce Motion is respected throughout — animations are minimized when the system setting is on. ClearPage adds nothing that overrides your system accessibility preferences.</p>
@@ -64,10 +73,10 @@
                 <p data-i18n="cpa.s7.p">The interface, on-device text recognition (OCR), and Read Aloud are all available in English, Spanish, German, and Simplified Chinese. ClearPage follows your device language, so setting the language in Settings → General → Language &amp; Region switches the whole app; word-by-word highlighting follows the spoken language. Other languages aren't supported yet.</p>
 
                 <h3 data-i18n="cpa.s8.h">Several ways to bring text in</h3>
-                <p data-i18n="cpa.s8.p">Because no single input works for everyone, ClearPage accepts text many ways: the camera, a photo or screenshot, pasted text or images, Live camera mode, the Share and Action extensions from any app, Siri and Shortcuts, the Action Button, and Control Centre and Lock Screen controls. Camera and photo access are optional — you can paste instead.</p>
+                <p data-i18n="cpa.s8.p">Because no single input works for everyone, ClearPage accepts text many ways: the camera, a photo or screenshot, pasted text or images, Live camera mode, the Share and Action extensions from any app, Siri and Shortcuts, the Action Button, and Control Centre and Lock Screen controls. You can also write or dictate your own text in the Write tab. Camera, photo, microphone and speech-recognition access are all optional — you can paste or type instead.</p>
 
                 <h3 data-i18n="cpa.s9.h">Private by design</h3>
-                <p data-i18n-html="cpa.s9.p">There is no account and no network use, which removes sign-in and connectivity as barriers. All recognition and speech run on your device. See the <a href="clearpage-privacy.html">privacy policy</a> for details.</p>
+                <p data-i18n-html="cpa.s9.p">There is no account and no sign-in, and reading needs no connection at all: text recognition, your reading profile, Read Aloud, word by word, dictation and the math cards all run on your device, in airplane mode if you like. That removes sign-in and connectivity as barriers, which matters when data is short or a school network blocks things. One feature is an exception, and only if you switch it on: keeping your saved texts in step across your devices, through your own private iCloud, which you can turn off in My texts. See the <a href="clearpage-privacy.html">privacy policy</a> for details.</p>
 
                 <h3 data-i18n="cpa.s10.h">Known limitations</h3>
                 <p data-i18n="cpa.s10.p">Some things ClearPage can't fully do yet, so you know before relying on it:</p>
@@ -91,9 +100,9 @@
         </div>
     </footer>
 
-    <script src="translations.js?v=17"></script>
+    <script src="translations.js?v=35"></script>
     <script src="i18n.js?v=4"></script>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=9"></script>
     <script src="prefs.js?v=13" defer></script>
 </body>
 </html>

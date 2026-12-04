@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ClearPage, a free, offline iOS app for dyslexia and dyscalculia. Re-renders text from any photo or screenshot in a layout you control, and decodes math symbols. No accounts, no network, no analytics.">
+    <meta name="description" content="ClearPage, a free iOS app for dyslexia, dyscalculia and CVI that needs no internet. Re-renders text from any photo, screenshot or PDF in a layout you control, and decodes math symbols. Reading works in airplane mode. No accounts, no analytics.">
     <meta name="apple-itunes-app" content="app-id=6779539839">
     <title>ClearPage | Dyslexia &amp; dyscalculia reader</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ClearPage, reading for dyslexia and dyscalculia, from any photo">
-    <meta property="og:description" content="A free, offline iOS app for dyslexia and dyscalculia. Text re-rendered your way, and math symbols explained. Smoothing the digital path for everyone.">
+    <meta property="og:description" content="A free, offline iOS app for dyslexia, dyscalculia and CVI. Text re-rendered your way, and math symbols explained. Smoothing the digital path for everyone.">
     <meta property="og:url" content="https://natladev.com/clearpage.html">
     <meta property="og:image" content="https://natladev.com/assets/clearpage/og-whats-new.jpg">
     <meta property="og:image:width" content="1200">
@@ -17,7 +17,8 @@
     <meta property="og:image:alt" content="ClearPage: Dyslexia Reader. Updated and better than ever. See what’s new. Download on the App Store.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://natladev.com/assets/clearpage/og-whats-new.jpg">
-    <link rel="stylesheet" href="style.css?v=24">
+    <link rel="stylesheet" href="style.css?v=29">
+    <link rel="stylesheet" href="clearpage-brut.css?v=10">
     <script>(function(){try{var p=JSON.parse(localStorage.getItem('natladev-prefs')||'{}');var d=document.documentElement,t=p.theme;d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(p.font)d.dataset.font=p.font;if(p.textsize)d.dataset.textsize=p.textsize;if(p.spacing)d.dataset.spacing=p.spacing;if(p.tint){d.dataset.tint=p.tint;d.dataset.theme='light';}}catch(e){}})();</script>
     <script type="application/ld+json">
     {
@@ -28,16 +29,16 @@
         "image": "https://natladev.com/assets/clearpage/icon1024-light.png",
         "operatingSystem": "iOS",
         "applicationCategory": "EducationalApplication",
-        "softwareVersion": "2.0",
+        "softwareVersion": "4.0",
         "downloadUrl": "https://apps.apple.com/app/clearpage-dyslexia-reader/id6779539839",
         "installUrl": "https://apps.apple.com/app/clearpage-dyslexia-reader/id6779539839",
-        "description": "A free, offline iOS app for dyslexia and dyscalculia. Re-renders text from any photo or screenshot in a dyslexia-friendly layout, and color-anchors, explains and reads aloud confusable math symbols. On-device OCR in English, Spanish, German, and Simplified Chinese. No accounts, no network, no analytics.",
+        "description": "A free iOS app for dyslexia, dyscalculia and CVI that needs no internet. Re-renders text from any photo, screenshot or PDF in a dyslexia-friendly layout, and color-anchors, explains and reads aloud confusable math symbols. On-device OCR in English, Spanish, German, and Simplified Chinese. Reading works in airplane mode, with no account and no analytics.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "url": "https://apps.apple.com/app/clearpage-dyslexia-reader/id6779539839" },
         "author": { "@type": "Person", "name": "Natalia Andrzejewski", "url": "https://natladev.com/" }
     }
     </script>
 </head>
-<body>
+<body class="cp-brut">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar">
         <div class="container">
@@ -72,7 +73,7 @@
                 <span style="color: var(--accent);">ClearPage</span>
             </nav>
             <h1 class="wordmark"><img class="dark-only" src="assets/clearpage/clearpage-wordmark-cream.svg" alt="ClearPage" width="420" height="142"><img class="light-only" src="assets/clearpage/clearpage-wordmark-ink.svg" alt="ClearPage" width="420" height="142"></h1>
-            <p class="subtitle" data-i18n="cp.hero.sub">A free, offline iOS app for dyslexia and dyscalculia. Text from any photo or screenshot, re-rendered your way, with the math symbols decoded too.</p>
+            <p class="subtitle" data-i18n="cp.hero.sub">A free, offline iOS app for dyslexia, dyscalculia and CVI. Text from any photo, screenshot or PDF, re-rendered your way, with the math symbols decoded too.</p>
             <ul class="hero-facts">
                 <li data-i18n="cp.facts.free">Free</li><li data-i18n="cp.facts.offline">Works offline</li><li data-i18n="cp.facts.private">No tracking</li><li>EN · ES · DE · 中文</li>
             </ul>
@@ -81,7 +82,7 @@
                     <img class="dark-only" src="assets/clearpage/appstoremerch/white.svg" alt="Download on the App Store" data-i18n-alt="cp.badgeAlt" width="135" height="40">
                     <img class="light-only" src="assets/clearpage/appstoremerch/black.svg" alt="Download on the App Store" data-i18n-alt="cp.badgeAlt" width="135" height="40">
                 </a>
-                <a href="#devices" class="hero-more" data-i18n="cp.hero.more">See how it works ↓</a>
+                <a href="#features" class="hero-more" data-i18n="cp.hero.more">See how it works ↓</a>
             </div>
             </div>
             <div class="hero-demo">
@@ -104,8 +105,8 @@
 
     <nav class="section-nav" aria-label="On this page" data-i18n-aria="cp.snav.aria">
         <div class="container">
-            <a href="#devices" data-i18n="cp.snav.see">See it</a>
-            <a href="#features" data-covers="math ai" data-i18n="cp.snav.feat">Features</a>
+            <a href="#features" data-covers="math" data-i18n="cp.snav.feat">Features</a>
+            <a href="#new" data-i18n="cp.snav.new">What's new</a>
             <a href="#faq" data-i18n="cp.snav.faq">FAQ</a>
             <a href="#get" class="section-nav-cta" data-i18n="cp.snav.get">Get the app</a>
         </div>
@@ -121,62 +122,74 @@
         </div>
     </div>
 
-    <section id="devices" class="section ba-section">
-        <div class="container">
-            <h2 data-i18n="cp.dev.h">On iPhone, iPhone Duo and iPad</h2>
-            <p class="ba-intro" data-i18n="cp.dev.p">One app, laid out for each screen. On iPhone Duo it follows the fold: closed, half-open like a laptop, or fully open.</p>
-            <div class="devices-film">
-                <video data-tour="devices" controls muted playsinline preload="none" width="1920" height="1080" poster="assets/clearpage/video/devices-en.jpg" src="assets/clearpage/video/devices-en.mp4" aria-label="ClearPage shown side by side on an iPad, an iPhone and an iPhone Duo that is closed, half-open and open" data-i18n-aria="cp.dev.alt"></video>
-            </div>
-        </div>
-    </section>
-
     <section id="features" class="section">
         <div class="container">
             <h2 data-i18n="cp.feat.h2">What it does</h2>
-            <div class="showcase">
-                <div class="card-media phone-shot showcase-phone">
-                    <img class="v2-shot" id="showcaseImg" data-shot="01-home" src="assets/clearpage/v2/en/01-home.webp" alt="" width="600" height="1303">
+            <p class="ba-intro" data-i18n="cp.dev.p">One app, laid out for each screen. On iPhone Duo it follows the fold: closed, half-open like a laptop, or fully open.</p>
+            <div class="tour">
+                <div class="devices-film tour-film">
+                    <video id="tourVideo" data-tour="tour" muted playsinline loop preload="metadata" width="1920" height="1080" poster="assets/clearpage/video/tour-en.jpg" src="assets/clearpage/video/tour-en.mp4" aria-label="ClearPage on an iPhone, an iPad and an iPhone Duo at the same time, chapter by chapter: a scanned page, a comic, the reading ruler and word by word, a word read aloud, three reading styles, math, and My texts. The Duo opens, half-opens and closes along the way." data-i18n-aria="cp.tour.alt"></video>
+                    <button type="button" class="tour-toggle" id="tourToggle" aria-pressed="false"><span class="tour-toggle-pause" data-i18n="cp.tour.pause">Pause</span><span class="tour-toggle-play" data-i18n="cp.tour.play">Play</span></button>
                 </div>
-                <p class="showcase-caption" id="showcaseCaption" aria-live="polite"></p>
-                <div class="showcase-list" role="tablist" aria-label="Features" data-i18n-aria="cp.snav.feat">
-                    <button type="button" role="tab" aria-selected="true" data-shot="01-home">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="cp.feat.scan.h">Scan anything</strong><em class="sc-short" data-i18n="cp.sc.scan.s">Scan</em>
-                        <span class="sc-desc" data-i18n="cp.sc.scan.p">A photo, a screenshot, or the camera. Recognized on your device, in English, Spanish, German, and Chinese.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="05-profile">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="cp.feat.read.h">Read it your way</strong><em class="sc-short" data-i18n="cp.sc.read.s">Your way</em>
-                        <span class="sc-desc" data-i18n="cp.sc.read.p">Your typeface, size, spacing, and tint, plus color anchors for letters that flip, like b, d, p, q.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="02-reader">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="cp.feat.live.h">Live &amp; aloud</strong><em class="sc-short" data-i18n="cp.sc.live.s">Aloud</em>
-                        <span class="sc-desc" data-i18n="cp.sc.live.p">Read live through the camera, or have any page read aloud with word by word highlighting.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="04-pdf">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="cp.feat.pdf.h">Bring your PDFs along</strong><em class="sc-short" data-i18n="cp.sc.pdf.s">PDFs</em>
-                        <span class="sc-desc" data-i18n="cp.feat.pdf.p">Open a PDF and read it page by page in your own layout, with the same spacing, tint, and Read Aloud.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="assets/clearpage/screenshots/action_extension-web.webp" data-alt-key="cp.feat.share.alt">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l-1.42 1.42-1.59-1.59V16h-1.98V4.83L9.42 6.42 8 5l4-4 4 4zm4 5v11c0 1.1-.9 2-2 2H6c-1.11 0-2-.9-2-2V10c0-1.11.89-2 2-2h3v2H6v11h12V10h-3V8h3c1.1 0 2 .89 2 2z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="cp.feat.share.h">Share to read</strong><em class="sc-short" data-i18n="cp.sc.share.s">Share</em>
-                        <span class="sc-desc" data-i18n="cp.sc.share.p">Reading something in Photos, Safari, or Files? Tap Share, pick Read with ClearPage, and it opens straight in your layout. No copying needed.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
+                <div class="tour-tabs" role="tablist" aria-label="Features" data-i18n-aria="cp.snav.feat">
+                <button type="button" role="tab" aria-selected="true" aria-controls="tourCaption" data-chapter="0">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg></span>
+                    <strong data-i18n="cp.feat.scan.h">Scan anything</strong><em class="sc-short" data-i18n="cp.sc.scan.s">Scan</em>
+                    <span class="sc-desc" hidden data-i18n="cp.sc.scan.p">A photo, a screenshot, a PDF, a comic, or the camera. Recognized on your device, with no internet, in English, Spanish, German, and Chinese.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="1">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></span>
+                    <strong data-i18n="cp.v4.pics.h">Pictures and comics</strong><em class="sc-short" data-i18n="cp.sc.pics.s">Comics</em>
+                    <span class="sc-desc" hidden data-i18n="cp.v4.pics.p">Scans, PDFs and comics keep their pictures. Read them part by part, and comics bubble by bubble.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="2">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v4H3z" opacity=".35"/><path d="M3 6h18v2H3zm0 10h18v2H3z"/></svg></span>
+                    <strong data-i18n="cp.feat.focus.h">Find your focus</strong><em class="sc-short" data-i18n="cp.sc.focus.s">Focus</em>
+                    <span class="sc-desc" hidden data-i18n="cp.sc.focus.p">A reading ruler that dims the rest of the page, or word by word: one word at a time, in the middle of a calm page.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="3">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></span>
+                    <strong data-i18n="cp.feat.live.h">Live &amp; aloud</strong><em class="sc-short" data-i18n="cp.sc.live.s">Aloud</em>
+                    <span class="sc-desc" hidden data-i18n="cp.sc.live.p">Read live through the camera, or have any page read aloud with word by word highlighting.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="4">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg></span>
+                    <strong data-i18n="cp.feat.read.h">Read it your way</strong><em class="sc-short" data-i18n="cp.sc.read.s">Your way</em>
+                    <span class="sc-desc" hidden data-i18n="cp.sc.read.p">Your typeface, size, spacing, and tint, plus color anchors for letters that flip, like b, d, p, q.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="5">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6v2l6.5 6L6 18v2h12v-3h-7l5-5-5-5h7z"/></svg></span>
+                    <strong data-i18n="cp.feat.math.h">Math, explained and read aloud</strong><em class="sc-short" data-i18n="cp.sc.math.s">Math</em>
+                    <span class="sc-desc" hidden data-i18n="cp.sc.math.p">Tap any symbol for a plain-language card, and hear a formula read as math.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="6">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10c.6 0 1 .4 1 1v15.6c0 .4-.5.7-.8.4L12 16.8l-5.2 3.7c-.3.3-.8 0-.8-.4V4.5c0-.6.4-1 1-1z"/></svg></span>
+                    <strong data-i18n="cp.feat.keep.h">Keep your place</strong><em class="sc-short" data-i18n="cp.sc.keep.s">Keep</em>
+                    <span class="sc-desc" hidden data-i18n="cp.sc.keep.p">Tap the bookmark to keep a text. My texts remembers where you stopped and opens it there next time.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                </div>
+                <div class="tour-caption" id="tourCaption" role="tabpanel" aria-live="polite">
+                    <strong></strong>
+                    <p></p>
                 </div>
             </div>
+            <ul class="tour-more">
+                <li><strong data-i18n="cp.feat.pdf.h">Bring your PDFs along</strong> <span data-i18n="cp.feat.pdf.p">Open a PDF and read it page by page in your own layout, with the same spacing, tint, and Read Aloud.</span></li>
+                <li><strong data-i18n="cp.feat.share.h">Share to read</strong> <span data-i18n="cp.sc.share.p">Reading something in Photos, Safari, or Files? Tap Share, pick Read with ClearPage, and it opens straight in your layout. No copying needed.</span></li>
+            </ul>
         </div>
     </section>
 
     <section id="math" class="section">
         <div class="container">
+            <p class="sec-kicker"><span class="sec-kicker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 4H6v2l6.5 6L6 18v2h12v-3h-7l5-5-5-5h7z"/></svg></span><span data-i18n="cp.kick.dysc">Dyscalculia</span></p>
             <h2 data-i18n="cp.math.h2">Math is a reading problem too</h2>
             <div class="about-content">
                 <p data-i18n="cp.math.lead">Dyscalculia gets almost nothing. Every major reader assumes the problem is words, so notation is left exactly as it was: symbols that look alike, meanings you're expected to already know, formulas no voice reads correctly. ClearPage treats math as part of the page.</p>
@@ -187,7 +200,7 @@
                 </div>
                 <ul class="math-points">
                     <li>
-                        <strong data-i18n="cp.math.p1.h">35 symbols, color-anchored</strong>
+                        <strong data-i18n="cp.math.p1.h">Confusable symbols, color-anchored</strong>
                         <span data-i18n="cp.math.p1.p">∈ against ⊂, ≤ against ≥, ℝ against R. Look-alikes get consistent colors so they stop swapping places.</span>
                     </li>
                     <li>
@@ -200,38 +213,94 @@
                     </li>
                 </ul>
             </div>
-            <p class="math-next" data-i18n-html="cp.math.next"><strong>New in 2.0:</strong> two-dimensional math. Fractions, sums, integrals and derivatives are read as structure instead of being flattened into a line of characters. Select one on the page and go through it piece by piece.</p>
         </div>
     </section>
 
-    <section id="ai" class="section">
+    <section id="new" class="section">
         <div class="container">
-            <div class="ai-hero">
-                <span class="ai-icon" aria-hidden="true">
-                    <img src="assets/clearpage/icon1024-light.png" alt="" width="120" height="120" loading="lazy">
-                    <span class="ai-badge"><svg viewBox="0 0 24 24"><path d="M14.5 4.2c.5 3.9 1.6 5 5.4 5.5.5.1.5.8 0 .9-3.8.5-4.9 1.6-5.4 5.4-.1.5-.8.5-.9 0-.5-3.8-1.6-4.9-5.4-5.4-.5-.1-.5-.8 0-.9 3.8-.5 4.9-1.6 5.4-5.5.1-.5.8-.5.9 0zM6.3 13.6c.3 2.1.9 2.7 3 3 .4.1.4.6 0 .7-2.1.3-2.7.9-3 3-.1.4-.6.4-.7 0-.3-2.1-.9-2.700-3-3-.4-.1-.4-.6 0-.7 2.1-.3 2.7-.9 3-3 .1-.4.6-.4.7 0z"/></svg></span>
-                </span>
-                <div class="ai-hero-text">
-                    <p class="ai-eyebrow" data-i18n="cp.ai.eyebrow">New in 3.0</p>
-                    <h2 data-i18n-html="cp.ai.h2"><strong>Summarize</strong> and <strong>simplify</strong> any page</h2>
+            <h2 data-i18n="cp.new.h2">What's new</h2>
+            <p class="ba-intro" data-i18n="cp.new.p">What each version brought, newest first.</p>
+            <div class="new-tabs" role="tablist" aria-label="Versions" data-i18n-aria="cp.new.aria">
+                <button type="button" role="tab" id="newTab4" aria-controls="newPanel4" aria-selected="true"><span class="new-ver">4.0</span><span class="new-name" data-i18n="cp.new.t4">Your texts</span></button>
+                <button type="button" role="tab" id="newTab3" aria-controls="newPanel3" aria-selected="false" tabindex="-1"><span class="new-ver">3.0</span><span class="new-name" data-i18n="cp.new.t3">Summarize &amp; simplify</span></button>
+                <button type="button" role="tab" id="newTab2" aria-controls="newPanel2" aria-selected="false" tabindex="-1"><span class="new-ver">2.0</span><span class="new-name" data-i18n="cp.new.t2">Math in 2D</span></button>
+            </div>
+            <div class="new-panel" role="tabpanel" id="newPanel4" aria-labelledby="newTab4">
+                <div class="ai-hero">
+                    <span class="ai-icon" aria-hidden="true">
+                        <img src="assets/clearpage/icon1024-light.png" alt="" width="120" height="120" loading="lazy">
+                        <span class="ai-badge"><svg viewBox="0 0 24 24"><path d="M7 3.5h10c.6 0 1 .4 1 1v15.6c0 .4-.5.7-.8.4L12 16.8l-5.2 3.7c-.3.3-.8 0-.8-.4V4.5c0-.6.4-1 1-1z"/></svg></span>
+                    </span>
+                    <div class="ai-hero-text">
+                        <p class="ai-eyebrow" data-i18n="cp.v4.eyebrow">New in 4.0</p>
+                        <h3 data-i18n-html="cp.v4.h2"><strong>Your texts</strong>, your place, your voice</h3>
+                    </div>
+                </div>
+                <div class="ai-row">
+                    <div class="ai-phones">
+                        <div class="card-media phone-shot"><img class="v2-shot" data-shot="08-mytexts" src="assets/clearpage/v2/en/08-mytexts.webp" alt="My texts in ClearPage: four saved texts, each with how far it has been read." data-i18n-alt="cp.shot.mytexts" width="600" height="1303" loading="lazy"></div>
+                        <div class="card-media phone-shot"><img class="v2-shot" data-shot="09-words" src="assets/clearpage/v2/en/09-words.webp" alt="Word by word in ClearPage: a column of words on a dark page, the current word in the middle." data-i18n-alt="cp.shot.words" width="600" height="1303" loading="lazy"></div>
+                    </div>
+                    <div class="ai-text">
+                        <p class="ai-lead" data-i18n="cp.v4.lead">4.0 is about coming back to a text. Keep it, pick it up where you stopped, and read it the way that works for you today.</p>
+                        <ul class="math-points">
+                            <li><strong data-i18n="cp.v4.texts.h">My texts</strong><span data-i18n="cp.v4.texts.p">Tap the bookmark to keep a text. ClearPage remembers your place and opens it there, on all your devices.</span></li>
+                            <li><strong data-i18n="cp.v4.words.h">Word by word</strong><span data-i18n="cp.v4.words.p">The words move up in a column, the current one in the middle, on a page in one calm color. Made with CVI in mind.</span></li>
+                            <li><strong data-i18n="cp.v4.voice.h">Follow my voice</strong><span data-i18n="cp.v4.voice.p">Read aloud, and the text moves on with you. Or let it read on by itself, at your pace.</span></li>
+                            <li><strong data-i18n="cp.v4.pics.h">Pictures and comics</strong><span data-i18n="cp.v4.pics.p">Scans, PDFs and comics keep their pictures. Read them part by part, and comics bubble by bubble.</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <div class="ai-row">
-                <div class="ai-phones">
-                    <div class="card-media phone-shot"><img class="v2-shot" data-shot="06-summary" src="assets/clearpage/v2/en/06-summary.webp" alt="A page about the water cycle in ClearPage, with a three-sentence summary in a sheet below it." data-i18n-alt="cp.shot.summary" width="600" height="1303" loading="lazy"></div>
-                    <div class="card-media phone-shot"><img class="v2-shot" data-shot="07-simplify" src="assets/clearpage/v2/en/07-simplify.webp" alt="A dense paragraph about photosynthesis rewritten by ClearPage in short, plain sentences." data-i18n-alt="cp.shot.simplify" width="600" height="1303" loading="lazy"></div>
+            <div class="new-panel" role="tabpanel" id="newPanel3" aria-labelledby="newTab3" hidden>
+                <div class="ai-hero">
+                    <span class="ai-icon" aria-hidden="true">
+                        <img src="assets/clearpage/icon1024-light.png" alt="" width="120" height="120" loading="lazy">
+                        <span class="ai-badge"><svg viewBox="0 0 24 24"><path d="M14.5 4.2c.5 3.9 1.6 5 5.4 5.5.5.1.5.8 0 .9-3.8.5-4.9 1.6-5.4 5.4-.1.5-.8.5-.9 0-.5-3.8-1.6-4.9-5.4-5.4-.5-.1-.5-.8 0-.9 3.8-.5 4.9-1.6 5.4-5.5.1-.5.8-.5.9 0zM6.3 13.6c.3 2.1.9 2.7 3 3 .4.1.4.6 0 .7-2.1.3-2.7.9-3 3-.1.4-.6.4-.7 0-.3-2.1-.9-2.700-3-3-.4-.1-.4-.6 0-.7 2.1-.3 2.7-.9 3-3 .1-.4.6-.4.7 0z"/></svg></span>
+                    </span>
+                    <div class="ai-hero-text">
+                        <p class="ai-eyebrow" data-i18n="cp.ai.eyebrow">New in 3.0</p>
+                        <h3 data-i18n-html="cp.ai.h2"><strong>Summarize</strong> and <strong>simplify</strong> any page</h3>
+                    </div>
                 </div>
-                <div class="ai-text">
-                    <p class="ai-lead" data-i18n="cp.ai.lead">Some pages are simply too much: too long, or written in words nobody uses. ClearPage can now give you the short version, or the same page in plainer words. Both are written on your device with Apple Intelligence, so the page never leaves your phone.</p>
-                    <ul class="math-points">
-                        <li><strong data-i18n="cp.ai.sum.h">Summarize</strong><span data-i18n="cp.ai.sum.p">The main points in a few short sentences, about one for each paragraph. Tap the sparkles, or just shake your phone.</span></li>
-                        <li><strong data-i18n="cp.ai.simp.h">Simplify</strong><span data-i18n="cp.ai.simp.p">The whole page again in shorter sentences and everyday words. Nothing is meant to be left out, and the math stays exactly as it was.</span></li>
-                    </ul>
+                <div class="ai-row">
+                    <div class="ai-phones">
+                        <div class="card-media phone-shot"><img class="v2-shot" data-shot="06-summary" src="assets/clearpage/v2/en/06-summary.webp" alt="A page about the water cycle in ClearPage, with a three-sentence summary in a sheet below it." data-i18n-alt="cp.shot.summary" width="600" height="1303" loading="lazy"></div>
+                        <div class="card-media phone-shot"><img class="v2-shot" data-shot="07-simplify" src="assets/clearpage/v2/en/07-simplify.webp" alt="A dense paragraph about photosynthesis rewritten by ClearPage in short, plain sentences." data-i18n-alt="cp.shot.simplify" width="600" height="1303" loading="lazy"></div>
+                    </div>
+                    <div class="ai-text">
+                        <p class="ai-lead" data-i18n="cp.ai.lead">Some pages are simply too much: too long, or written in words nobody uses. ClearPage can now give you the short version, or the same page in plainer words. Both are written on your device with Apple Intelligence, so the page never leaves your phone.</p>
+                        <ul class="math-points">
+                            <li><strong data-i18n="cp.ai.sum.h">Summarize</strong><span data-i18n="cp.ai.sum.p">The main points in a few short sentences, about one for each paragraph. Tap the sparkles, or just shake your phone.</span></li>
+                            <li><strong data-i18n="cp.ai.simp.h">Simplify</strong><span data-i18n="cp.ai.simp.p">The whole page again in shorter sentences and everyday words. Nothing is meant to be left out, and the math stays exactly as it was.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="math-next" data-i18n-html="cp.ai.note"><strong>Good to know:</strong> both appear in your own typeface, spacing and colors, and can be shared or saved. They need an iPhone or iPad with Apple Intelligence; on other devices ClearPage works exactly as before. A summary or a rewrite can miss or change a detail, so the original page is always one tap away.</p>
+            </div>
+            <div class="new-panel" role="tabpanel" id="newPanel2" aria-labelledby="newTab2" hidden>
+                <div class="ai-hero">
+                    <span class="ai-icon" aria-hidden="true">
+                        <img src="assets/clearpage/icon1024-light.png" alt="" width="120" height="120" loading="lazy">
+                        <span class="ai-badge"><svg viewBox="0 0 24 24"><path d="M18 4H6v2l6.5 6L6 18v2h12v-3h-7l5-5-5-5h7z"/></svg></span>
+                    </span>
+                    <div class="ai-hero-text">
+                        <p class="ai-eyebrow" data-i18n="cp.v2.eyebrow">New in 2.0</p>
+                        <h3 data-i18n-html="cp.v2.h3"><strong>Two-dimensional</strong> math</h3>
+                    </div>
+                </div>
+                <div class="ai-row">
+                    <div class="ai-phones">
+                        <div class="card-media phone-shot"><img class="v2-shot" data-shot="03-math" src="assets/clearpage/v2/en/03-math.webp" alt="A math exercise in ClearPage with color-anchored symbols, and a card explaining that ≤ means less than or equal to." data-i18n-alt="cp.shot.math" width="600" height="1303" loading="lazy"></div>
+                    </div>
+                    <div class="ai-text">
+                        <p class="ai-lead" data-i18n="cp.v2.p">Fractions, sums, integrals and derivatives are read as structure instead of being flattened into a line of characters. Select one on the page and go through it piece by piece.</p>
+                    </div>
                 </div>
             </div>
-            <p class="math-next" data-i18n-html="cp.ai.note"><strong>Good to know:</strong> both appear in your own typeface, spacing and colors, and can be shared or saved. They need an iPhone or iPad with Apple Intelligence; on other devices ClearPage works exactly as before. A summary or a rewrite can miss or change a detail, so the original page is always one tap away.</p>
         </div>
     </section>
+
 
     <section id="together" class="section has-glow">
         <div class="container">
@@ -239,13 +308,28 @@
             <div class="redesign-card accent-blue">
                 <img class="redesign-photo" src="assets/team/markus.webp" alt="Markus Christian Schmiedeberg" width="700" height="700" loading="lazy">
                 <div>
-                    <span class="team-role" data-i18n="cp.made.eyebrow">The redesign</span>
+                    <span class="team-role" data-i18n="cp.made.eyebrow">The 2.0 redesign</span>
                     <h3 data-i18n-html="cp.made.h3">Every screen, redesigned by <span class="nowrap">Markus Christian Schmiedeberg</span></h3>
                     <p data-i18n="cp.made.p">Twenty-five years in product and communication design. Markus came to ClearPage from the outside, saw what wasn't working, and rethought all of it: the direction, the experience, and every single screen. The app you download today looks and feels the way it does because of him.</p>
                     <a class="team-link" href="https://mcs-solutions.de/" target="_blank" rel="noopener noreferrer">mcs-solutions.de →</a>
                 </div>
             </div>
-
+            <div class="redesign-card readers-card">
+                <img class="redesign-photo readers-photo" src="assets/team/readers.webp?v=3" alt="A drawing of a smiling mother and her daughter holding a tablet together" data-i18n-alt="cp.readers.alt" width="600" height="600" loading="lazy">
+                <div>
+                    <span class="team-role"><span aria-hidden="true">♥</span> <span data-i18n="cp.readers.pill">My focus, my choice</span></span>
+                    <h3 data-i18n="cp.readers.h3">A big thank you to a mother and her daughter</h3>
+                    <p data-i18n="cp.readers.p">Long emails, honest tests, and a mission to have a pleasant read. Their feedback allowed ClearPage 4.0 to support CVI-friendly features and more. This app is better because of them. Thank you, with all my heart.</p>
+                    <p class="readers-ideas-h" data-i18n="cp.readers.ideas">Their ideas, now in ClearPage 4.0</p>
+                    <ul class="readers-ideas">
+                        <li data-i18n="cp.readers.i1">Word by word</li>
+                        <li data-i18n="cp.readers.i2">Full-screen reading</li>
+                        <li data-i18n="cp.readers.i3">Reading pictures</li>
+                        <li data-i18n="cp.readers.i4">A steadier ruler</li>
+                        <li data-i18n="cp.readers.i5">My texts, with bookmarks</li>
+                    </ul>
+                </div>
+            </div>
             <div class="you-block">
                 <h3 data-i18n="cp.you.h3">And you can be part of it</h3>
                 <p class="you-intro" data-i18n="cp.you.intro">ClearPage gets better through the people who read with it. Here's how you can help shape what comes next.</p>
@@ -283,11 +367,11 @@
                 </details>
                 <details class="faq-item">
                     <summary data-i18n="cp.faq.q2">Does it work offline?</summary>
-                    <p data-i18n="cp.faq.a2">Completely. OCR and Read Aloud run on-device, no Wi-Fi, no signal needed.</p>
+                    <p data-i18n="cp.faq.a2">Completely. Reading is the whole app, and none of it needs the internet: text recognition, your reading profile, Read Aloud, word by word, the math cards. Put the phone in airplane mode and nothing changes. The one thing that does use a connection is optional, and only if you want it: keeping your saved texts in step across your devices through your own iCloud.</p>
                 </details>
                 <details class="faq-item">
                     <summary data-i18n="cp.faq.q3">What about my privacy?</summary>
-                    <p data-i18n-html="cp.faq.a3">Your photos and profile never leave your device. No accounts, no network, no analytics. <a href="clearpage-privacy.html">Privacy policy</a>.</p>
+                    <p data-i18n-html="cp.faq.a3">Your photos and profile never leave your device, there are no accounts and no analytics, and I run no server. If you switch on iCloud sync for My texts, those texts go to your own private iCloud, where only you can see them, and you can turn it off. <a href="clearpage-privacy.html">Privacy policy</a>.</p>
                 </details>
                 <details class="faq-item">
                     <summary data-i18n="cp.faq.q4">Which languages?</summary>
@@ -331,9 +415,9 @@
         </div>
     </footer>
 
-    <script src="translations.js?v=17"></script>
+    <script src="translations.js?v=35"></script>
     <script src="i18n.js?v=4"></script>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=9"></script>
     <script src="prefs.js?v=13" defer></script>
     <script>
     // App screenshots follow the site language (assets/clearpage/v2/<lang>/).
@@ -446,44 +530,74 @@
         };
         addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-        // Feature showcase: tabs swap the phone screen, auto-advance until touched.
-        const tabs = [...document.querySelectorAll('.showcase-list [role="tab"]')];
-        const img = document.getElementById('showcaseImg');
-        const cap = document.getElementById('showcaseCaption');
-        const MS = 5000; let i = 0, timer = null, auto = !reduce, inView = false;
-        document.querySelector('.showcase').style.setProperty('--sc-ms', MS + 'ms');
-        function lang() { return (window.getSiteLang && window.getSiteLang()) || 'en'; }
+        // What's new: one tab per version.
+        const vtabs = [...document.querySelectorAll('.new-tabs [role="tab"]')];
+        const pick = n => vtabs.forEach((t, k) => {
+            t.setAttribute('aria-selected', String(k === n)); t.tabIndex = k === n ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = k !== n;
+        });
+        vtabs.forEach((t, k) => {
+            t.addEventListener('click', () => pick(k));
+            t.addEventListener('keydown', e => {
+                const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                if (!d) return; e.preventDefault(); const n = (k + d + vtabs.length) % vtabs.length; pick(n); vtabs[n].focus();
+            });
+        });
+
+        // What it does: one film, seven chapters. The tabs jump to a chapter
+        // and follow the film as it plays. It plays only while in view, never
+        // with Reduce Motion, and the button stops it for good.
+        const video = document.getElementById('tourVideo');
+        const tabs = [...document.querySelectorAll('.tour-tabs [role="tab"]')];
+        const cap = document.getElementById('tourCaption');
+        const toggle = document.getElementById('tourToggle');
+        const T = 4.4, X = 0.6, N = tabs.length;
+        let i = -1, paused = reduce, inView = false;
         function show(n) {
+            if (n === i) return;
             i = n;
             tabs.forEach((t, k) => {
                 t.setAttribute('aria-selected', String(k === n));
                 t.tabIndex = k === n ? 0 : -1;
-                const bar = t.querySelector('.showcase-progress'); bar.classList.remove('run'); void bar.offsetWidth;
-                if (k === n && auto && inView) bar.classList.add('run');
             });
-            const shot = tabs[n].dataset.shot;
-            cap.textContent = tabs[n].querySelector('.sc-desc').textContent;
-            img.alt = tabs[n].querySelector('strong').textContent;
-            if (img.dataset.shot === shot) return;
-            img.dataset.shot = shot;
-            const src = shot.indexOf('/') >= 0 ? shot : 'assets/clearpage/v2/' + lang() + '/' + shot + '.webp';
-            if (reduce) { img.src = src; return; }
-            img.classList.add('is-swapping');
-            setTimeout(() => { img.src = src; img.classList.remove('is-swapping'); }, 200);
+            cap.querySelector('strong').textContent = tabs[n].querySelector('strong').textContent;
+            cap.querySelector('p').textContent = tabs[n].querySelector('.sc-desc').textContent;
         }
-        function schedule() { clearTimeout(timer); if (auto && inView) timer = setTimeout(() => { show((i + 1) % tabs.length); schedule(); }, MS); }
-        const stop = () => { auto = false; clearTimeout(timer); tabs.forEach(t => t.querySelector('.showcase-progress').classList.remove('run')); };
+        const chapterAt = t => Math.floor(((t + X / 2) % (N * T)) / T) % N;
+        function sync() {
+            if (!paused && inView) video.play().catch(() => {}); else video.pause();
+            toggle.setAttribute('aria-pressed', String(paused));
+            toggle.hidden = reduce;
+        }
+        video.addEventListener('timeupdate', () => {
+            const t = video.currentTime, n = chapterAt(t);
+            show(n);
+            const p = Math.min(1, Math.max(0, (t - n * T) / (T - X)));
+            tabs[n].querySelector('.tour-progress').style.transform = 'scaleX(' + (video.paused ? 0 : p) + ')';
+            tabs.forEach((tb, k) => { if (k !== n) tb.querySelector('.tour-progress').style.transform = 'scaleX(0)'; });
+        });
+        function go(n) {
+            show(n);
+            // Paused: land on a settled frame of that chapter.
+            video.currentTime = n * T + (paused ? 1.5 : 0.05);
+        }
         tabs.forEach((t, k) => {
-            t.addEventListener('click', () => { stop(); show(k); });
+            t.addEventListener('click', () => go(k));
             t.addEventListener('keydown', e => {
                 const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-                if (!d) return; e.preventDefault(); stop(); const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus();
+                if (!d) return; e.preventDefault(); const n = (i + d + N) % N; go(n); tabs[n].focus();
             });
         });
-        new IntersectionObserver(ents => { inView = ents[0].isIntersecting; show(i); schedule(); }, { threshold: 0.5 })
-            .observe(document.querySelector('.showcase'));
-        show(0);
-        document.addEventListener('natladev:langchange', () => show(i));
+        toggle.addEventListener('click', () => { paused = !paused; sync(); });
+        new IntersectionObserver(ents => { inView = ents[0].isIntersecting; sync(); }, { threshold: 0.4 })
+            .observe(video);
+        // A new language swaps the film (script.js): pick up the same chapter.
+        document.addEventListener('natladev:langchange', () => {
+            const n = Math.max(i, 0);
+            video.addEventListener('loadedmetadata', () => { video.currentTime = n * T + (paused ? 1.5 : 0.05); sync(); }, { once: true });
+            i = -1; show(n);
+        });
+        show(0); sync();
     })();
     </script>
 </body>
