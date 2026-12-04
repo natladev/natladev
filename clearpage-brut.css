@@ -508,7 +508,7 @@
 .cp-brut .readers-card { margin-top: 1.75rem; background: var(--cp-peach); color: var(--cp-ink-fixed); }
 .cp-brut .readers-card h3 { color: var(--cp-ink-fixed); font-weight: 800; }
 .cp-brut .readers-card p { color: #3d3a36; }
-.cp-brut .readers-card .team-role { background: var(--cp-card); color: var(--cp-ink-fixed); }
+.cp-brut .readers-card .team-role { background: #fffdf6; color: var(--cp-ink-fixed); }
 .cp-brut .readers-card .team-role span[aria-hidden] { color: #c0392b; }
 .cp-brut .readers-card { align-items: flex-start; }
 .cp-brut .readers-photo { width: 180px; height: 180px; background: #fff; }
