@@ -1,5 +1,6 @@
 /* =====================================================================
-   ClearPage page: neobrutalist layer (loaded only by clearpage.html)
+   Neobrutalist layer: ClearPage, home (About, Work, Connect) and Support.
+   Pages opt in with <body class="cp-brut">.
    One direction for every section: cream paper, ink lines, hard shadows,
    ClearPage pastels. Reading preferences (theme, tint, font, size,
    spacing) keep working: tokens follow [data-theme] and [data-tint].
@@ -93,6 +94,10 @@
 .cp-brut #together { --cp-sec: var(--cp-peach); }
 .cp-brut #faq      { --cp-sec: var(--cp-sage); }
 .cp-brut #get      { --cp-sec: var(--cp-sage); }
+.cp-brut #about    { --cp-sec: var(--cp-butter); }
+.cp-brut #work     { --cp-sec: var(--cp-sky); }
+.cp-brut #socials  { --cp-sec: var(--cp-lilac); }
+.cp-brut #support  { --cp-sec: var(--cp-peach); }
 :root[data-theme="light"] .cp-brut .section { --cp-mark: var(--cp-sec); }
 
 /* ---------- Page ---------- */
@@ -564,4 +569,118 @@
     .cp-brut .to-top:hover, .cp-brut .to-top:active,
     .cp-brut .prefs-toggle:hover, .cp-brut .prefs-toggle:active,
     .cp-brut .dl-bar a:hover, .cp-brut .dl-bar a:active { transform: none; }
+}
+
+
+/* =====================================================================
+   Home (About, Work, Connect) and Support
+   ===================================================================== */
+
+/* Hero: photo in an ink ring, apps as small pastel cards */
+.cp-brut .hero h1 { font-weight: 800; letter-spacing: -0.02em; }
+.cp-brut .hero-photo-ring { padding: 0; background: none; border: var(--cp-border); box-shadow: var(--cp-shadow-lg); }
+.cp-brut .hero-apps { align-items: stretch; gap: 1.25rem; }
+.cp-brut .hero-app {
+    justify-content: center;
+    padding: 1rem 1.5rem 0.9rem;
+    border: var(--cp-border); border-radius: var(--cp-r-lg);
+    box-shadow: var(--cp-shadow);
+    opacity: 1;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.cp-brut .hero-app:nth-child(1) { background: var(--cp-peach); }
+.cp-brut .hero-app:nth-child(2) { background: var(--cp-lilac); }
+.cp-brut .hero-app .dark-only { display: none; }
+.cp-brut .hero-app .light-only { display: block; }
+.cp-brut .hero-app-tag { color: var(--cp-ink-fixed); font-weight: 600; text-decoration: none; }
+.cp-brut .hero-app:hover { transform: translate(2px, 2px); box-shadow: var(--cp-shadow-hover); }
+
+/* About: the quote as a butter note */
+.cp-brut .about-split { align-items: start; }
+.cp-brut .about-split .about-content > p { margin-bottom: 1.25rem; }
+.cp-brut .standalone-line {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: var(--cp-border); border-radius: var(--cp-r);
+    background: var(--cp-butter); color: var(--cp-ink-fixed);
+    box-shadow: var(--cp-shadow);
+    font-weight: 800;
+    transform: rotate(-1deg);
+}
+.cp-brut .about-content a { color: var(--cp-copper); }
+
+/* Work: one card per app, a framed film beside it */
+.cp-brut .work-card {
+    background: var(--cp-card);
+    border: var(--cp-border); border-radius: var(--cp-r-lg);
+    box-shadow: var(--cp-shadow-lg);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.cp-brut .work-card:hover { background: var(--cp-card); border-color: var(--cp-line); transform: translate(3px, 3px); box-shadow: var(--cp-shadow-hover); }
+.cp-brut .proj-icon { border: var(--cp-border); box-shadow: var(--cp-shadow-sm); }
+.cp-brut .proj-card h3 { font-weight: 800; }
+.cp-brut .proj-card em { color: var(--cp-copper); }
+.cp-brut .proj-cta { color: var(--cp-copper); font-weight: 700; }
+.cp-brut .tags span {
+    border: var(--cp-border); border-radius: 999px;
+    background: var(--cp-sec, var(--cp-sky)); color: var(--cp-ink-fixed);
+    font-weight: 700;
+}
+.cp-brut .work-video-wide video { border: var(--cp-border); border-radius: var(--cp-r-lg); box-shadow: var(--cp-shadow-lg); background: #faf2de; }
+
+/* Connect: the newsletter as a lilac card */
+.cp-brut .newsletter-card {
+    max-width: none; margin: 2.5rem 0 0;
+    text-align: left;
+    background: var(--cp-lilac); color: var(--cp-ink-fixed);
+    border: var(--cp-border); border-radius: var(--cp-r-lg);
+    box-shadow: var(--cp-shadow-lg);
+}
+.cp-brut .newsletter-title { color: var(--cp-ink-fixed); font-weight: 800; }
+.cp-brut .newsletter-lead { margin: 0; max-width: 520px; color: #3d3a36; }
+.cp-brut .newsletter-fine { color: #3d3a36; }
+.cp-brut .newsletter-badge { background: #fffdf6; color: var(--cp-ink-fixed); border: 2px solid #262629; box-shadow: 2px 2px 0 0 #262629; }
+.cp-brut .newsletter-form { max-width: 520px; }
+.cp-brut .newsletter-form input {
+    background: #fffdf6; color: #262629;
+    border: 2px solid #262629; border-radius: var(--cp-r);
+}
+.cp-brut .newsletter-form input:focus { box-shadow: 3px 3px 0 0 #262629; }
+.cp-brut .newsletter-form button {
+    border: 2px solid #262629; border-radius: var(--cp-r);
+    box-shadow: 3px 3px 0 0 #262629;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.cp-brut .newsletter-form button:hover { opacity: 1; transform: translate(2px, 2px); box-shadow: 1px 1px 0 0 #262629; }
+
+/* Support: hero icon framed, the three ways as pastel cards */
+.cp-brut .app-icon-badge img { border: var(--cp-border); box-shadow: var(--cp-shadow); }
+.cp-brut .give-intro { text-align: left; margin: 0; max-width: 640px; }
+.cp-brut .give-grid { max-width: none; margin: 2.25rem 0 0; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .cp-brut .give-grid { grid-template-columns: minmax(0, 1fr); } }
+.cp-brut .give-action {
+    align-items: flex-start; text-align: left;
+    border: var(--cp-border); border-radius: var(--cp-r-lg);
+    box-shadow: var(--cp-shadow-lg);
+    color: var(--cp-ink-fixed);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.cp-brut .give-action.tile-coffee { background: var(--cp-peach); }
+.cp-brut .give-action.tile-star { background: var(--cp-butter); }
+.cp-brut .give-action.tile-share { background: var(--cp-sky); }
+.cp-brut .give-action.tile-star-ov { background: var(--cp-lilac); }
+.cp-brut .give-action h3 { color: var(--cp-ink-fixed); font-weight: 800; }
+.cp-brut .give-action p { color: #3d3a36; }
+.cp-brut .give-action .tile-icon { background: #fffdf6; color: var(--cp-ink-fixed); border: 2px solid #262629; box-shadow: 2px 2px 0 0 #262629; }
+.cp-brut .give-action:hover { background-color: inherit; transform: translate(3px, 3px); box-shadow: var(--cp-shadow-hover); }
+.cp-brut .give-action.tile-coffee:hover { background: var(--cp-peach); }
+.cp-brut .give-action.tile-star:hover { background: var(--cp-butter); }
+.cp-brut .give-action.tile-share:hover { background: var(--cp-sky); }
+.cp-brut .give-action.tile-star-ov:hover { background: var(--cp-lilac); }
+.cp-brut .give-action:hover .tile-icon { transform: none; border-color: #262629; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cp-brut .hero-app:hover, .cp-brut .work-card:hover, .cp-brut .give-action:hover,
+    .cp-brut .newsletter-form button:hover { transform: none; }
+    .cp-brut .standalone-line { transform: none; }
 }

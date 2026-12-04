@@ -59,12 +59,11 @@ window.I18N = {
         // Home — hero
         "home.hero.greeting": "Hola, soy Nat",
         "home.hero.lead": "Creo herramientas de accesibilidad desde la experiencia propia.<br><strong>Diseña para uno, ayuda a todos</strong>.",
-        "home.hero.cred": "Desarrolladora iOS con apps usadas por millones · Máster en IA en curso",
         "home.hero.tag.cp": "Lectura para dislexia y discalculia",
         "home.hero.tag.ov": "Cantos de aves, identificados sin conexión",
         // Home — about
         "home.about.h2": "Por qué hago lo que hago",
-        "home.about.p1": "Hace un tiempo, mi líder técnico, <a href=\"https://chrisward.de\" target=\"_blank\" rel=\"noopener\">Chris Ward</a> —defensor de los derechos LGBTQ+ y de las comunidades neurodivergentes— dio una charla sobre el efecto del rebaje de bordillo: las rampas hechas en las aceras para sillas de ruedas acabaron ayudando a todo el mundo, desde carritos de bebé hasta maletas y carros de reparto. Se me quedó grabado. Soy autista y disléxica, y me di cuenta de que podía rebajar los bordillos que conozco desde dentro: diseñar desde la experiencia propia, para el beneficio de todos.",
+        "home.about.p1": "Hace un tiempo, mi antiguo líder técnico, <a href=\"https://chrisward.de\" target=\"_blank\" rel=\"noopener\">Chris Ward</a> —defensor de los derechos LGBTQ+ y de las comunidades neurodivergentes— dio una charla sobre el efecto del rebaje de bordillo: las rampas hechas en las aceras para sillas de ruedas acabaron ayudando a todo el mundo, desde carritos de bebé hasta maletas y carros de reparto. Se me quedó grabado. Soy autista y disléxica, y me di cuenta de que podía rebajar los bordillos que conozco desde dentro: diseñar desde la experiencia propia, para el beneficio de todos.",
         "home.about.quote": "Rebaja un bordillo y todos pasan rodando.",
         "home.about.p2": "Ese hilo recorre todo lo que hago. De día soy desarrolladora iOS y he lanzado apps usadas por millones de personas; en paralelo curso un M.Sc. en Inteligencia Artificial. Mi app, <strong>ClearPage</strong>, nació directamente de esa idea, y es gratis, para siempre.",
         // Home — projects
@@ -96,6 +95,8 @@ window.I18N = {
         "support.coffee.p": "Una propina puntual en Ko-fi.",
         "support.rate.h": "Valora ClearPage",
         "support.rate.p": "Una reseña rápida en el App Store: gratis, y así la descubren más personas.",
+        "support.rateov.h": "Valora Ornivox",
+        "support.rateov.p": "Unas palabras amables en el App Store ayudan a otros amantes de las aves a encontrarla.",
         "support.share.h": "Comparte las apps",
         "support.share.p": "Mándaselas a alguien a quien le vengan bien.",
         // ClearPage
@@ -404,12 +405,11 @@ window.I18N = {
         // Home — hero
         "home.hero.greeting": "Hi, ich bin Nat",
         "home.hero.lead": "Ich entwickle Accessibility-Tools aus eigener Betroffenheit.<br><strong>Für einen gestalten, allen helfen</strong>.",
-        "home.hero.cred": "iOS-Entwicklerin, deren Apps Millionen erreicht haben · Master in KI in Arbeit",
         "home.hero.tag.cp": "Lesen bei Legasthenie & Dyskalkulie",
         "home.hero.tag.ov": "Vogelstimmen erkennen, auch offline",
         // Home — about
         "home.about.h2": "Was mich antreibt – und warum",
-        "home.about.p1": "Vor einer Weile hielt mein Tech-Lead <a href=\"https://chrisward.de\" target=\"_blank\" rel=\"noopener\">Chris Ward</a>, ein Verfechter von LSBTIQ-Rechten und neurodivergenten Communities, einen Vortrag über den Bordstein-Effekt: Die für Rollstühle abgesenkten Bordsteine halfen am Ende allen, von Kinderwagen über Trolleys bis hin zum Rollator. Es hat mich nicht losgelassen. Ich bin Autistin und Legasthenikerin und habe bemerkt, dass ich die Bordsteine absenken kann, die ich von innen kenne: aus eigener Erfahrung gestalten, zum Nutzen aller.",
+        "home.about.p1": "Vor einer Weile hielt mein ehemaliger Tech-Lead <a href=\"https://chrisward.de\" target=\"_blank\" rel=\"noopener\">Chris Ward</a>, ein Verfechter von LSBTIQ-Rechten und neurodivergenten Communities, einen Vortrag über den Bordstein-Effekt: Die für Rollstühle abgesenkten Bordsteine halfen am Ende allen, von Kinderwagen über Trolleys bis hin zum Rollator. Es hat mich nicht losgelassen. Ich bin Autistin und Legasthenikerin und habe bemerkt, dass ich die Bordsteine absenken kann, die ich von innen kenne: aus eigener Erfahrung gestalten, zum Nutzen aller.",
         "home.about.quote": "Senk einen Bordstein, und alle rollen durch.",
         "home.about.p2": "Dieser Faden zieht sich durch alles, was ich mache. Tagsüber bin ich iOS-Entwicklerin und habe Apps veröffentlicht, die Millionen nutzen; nebenbei mache ich einen M.Sc. in künstlicher Intelligenz. Meine App <strong>ClearPage</strong> ist direkt aus dieser Idee entstanden, und sie ist kostenlos – für immer.",
         // Home — projects
@@ -441,6 +441,8 @@ window.I18N = {
         "support.coffee.p": "Ein einmaliges Trinkgeld auf Ko-fi.",
         "support.rate.h": "Bewerte ClearPage",
         "support.rate.p": "Eine kurze App-Store-Bewertung – kostenlos, und so finden neue Leute die App.",
+        "support.rateov.h": "Ornivox bewerten",
+        "support.rateov.p": "Ein paar freundliche Worte im App Store helfen anderen Vogelfans, sie zu finden.",
         "support.share.h": "Teile die Apps",
         "support.share.p": "Schick sie jemandem, dem sie helfen könnten.",
         // ClearPage
@@ -748,12 +750,11 @@ window.I18N = {
         // Home — hero
         "home.hero.greeting": "你好，我是 Nat",
         "home.hero.lead": "我基于亲身经历打造无障碍工具。<br><strong>为一个人设计，帮助所有人</strong>。",
-        "home.hero.cred": "iOS 开发者，作品被数百万人使用 · 人工智能硕士在读",
         "home.hero.tag.cp": "为阅读障碍与计算障碍而做的阅读",
         "home.hero.tag.ov": "离线识别鸟鸣",
         // Home — about
         "home.about.h2": "我为什么做这些",
-        "home.about.p1": "前段时间，我的技术主管 <a href=\"https://chrisward.de\" target=\"_blank\" rel=\"noopener\">Chris Ward</a>——LGBTQ+ 权益和神经多样性社群的倡导者——做了一场关于「路缘坡效应」的分享：为轮椅修建的人行道斜坡，最终帮到了所有人，从婴儿车、行李箱到送货推车。这件事一直留在我心里。我是自闭症者，也有阅读障碍，我意识到自己可以去削平那些我从内部了解的路缘：基于亲身经历去设计，让所有人受益。",
+        "home.about.p1": "前段时间，我的前技术主管 <a href=\"https://chrisward.de\" target=\"_blank\" rel=\"noopener\">Chris Ward</a>——LGBTQ+ 权益和神经多样性社群的倡导者——做了一场关于「路缘坡效应」的分享：为轮椅修建的人行道斜坡，最终帮到了所有人，从婴儿车、行李箱到送货推车。这件事一直留在我心里。我是自闭症者，也有阅读障碍，我意识到自己可以去削平那些我从内部了解的路缘：基于亲身经历去设计，让所有人受益。",
         "home.about.quote": "削平一处路缘，人人都能通行。",
         "home.about.p2": "这条线贯穿我做的一切。白天我是 iOS 开发者，发布过被数百万人使用的应用；同时在攻读人工智能硕士。我的应用 <strong>ClearPage</strong> 正是从这个想法中诞生的，而且永久免费。",
         // Home — projects
@@ -785,6 +786,8 @@ window.I18N = {
         "support.coffee.p": "在 Ko-fi 上一次性打赏。",
         "support.rate.h": "给 ClearPage 评分",
         "support.rate.p": "在 App Store 留个快评——免费，还能让更多人发现它。",
+        "support.rateov.h": "为 Ornivox 评分",
+        "support.rateov.p": "在 App Store 留下几句好评，能帮其他爱鸟的人找到它。",
         "support.share.h": "分享这些应用",
         "support.share.p": "把它们发给可能用得上的人。",
         // ClearPage
