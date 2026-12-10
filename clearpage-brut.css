@@ -94,11 +94,38 @@
 .cp-brut #together { --cp-sec: var(--cp-peach); }
 .cp-brut #faq      { --cp-sec: var(--cp-sage); }
 .cp-brut #get      { --cp-sec: var(--cp-sage); }
+.cp-brut #privacy  { --cp-sec: var(--cp-sky); }
 .cp-brut #about    { --cp-sec: var(--cp-butter); }
 .cp-brut #work     { --cp-sec: var(--cp-sky); }
 .cp-brut #socials  { --cp-sec: var(--cp-lilac); }
 .cp-brut #support  { --cp-sec: var(--cp-peach); }
 :root[data-theme="light"] .cp-brut .section { --cp-mark: var(--cp-sec); }
+
+/* Ornivox keeps its own pastels inside the same system */
+.cp-brut.ov-brut #features { --cp-sec: var(--cp-lilac); }
+.cp-brut.ov-brut #privacy  { --cp-sec: var(--cp-sky); }
+.cp-brut.ov-brut #faq      { --cp-sec: var(--cp-butter); }
+.cp-brut.ov-brut #get      { --cp-sec: var(--cp-lilac); }
+.cp-brut.ov-brut .cta-band > .container { background: var(--cp-lilac); }
+.cp-brut.ov-brut .cta-band h2 { --cp-mark: var(--cp-sky); }
+.cp-brut.ov-brut .tour-film video { background: #e9e4fb; }
+
+/* Ornivox hero: the Apple Watch stands in front of the iPhone.
+   The watch comes with its own band and casing, so it gets no frame. */
+.cp-brut.ov-brut .ov-demo { position: relative; }
+.cp-brut.ov-brut .ov-watch {
+    position: absolute;
+    left: -34%;
+    bottom: -3%;
+    width: 50%;
+    transform: rotate(-4deg);
+    filter: drop-shadow(5px 5px 0 var(--cp-line));
+}
+.cp-brut.ov-brut .ov-watch img { display: block; width: 100%; height: auto; }
+@media (max-width: 800px) {
+    .cp-brut.ov-brut .ov-watch { left: -13%; bottom: -9%; width: 42%; }
+}
+@media (prefers-reduced-motion: reduce) { .cp-brut.ov-brut .ov-watch { transform: none; } }
 
 /* ---------- Page ---------- */
 .cp-brut { background: var(--cp-paper); }
@@ -245,6 +272,7 @@
     border-radius: var(--cp-r);
 }
 .cp-brut .math-next strong { color: var(--cp-copper); }
+.cp-brut .math-next a { color: var(--cp-copper); }
 
 /* The 4.0 thank-you: a note card */
 .cp-brut .dedication {

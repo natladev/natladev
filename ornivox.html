@@ -17,7 +17,8 @@
     <meta property="og:image:alt" content="Ornivox: Identify Bird Songs. New launch alert. Ready. Set. Get. Download on the App Store.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://natladev.com/assets/ornivox/og-launch.jpg">
-    <link rel="stylesheet" href="style.css?v=29">
+    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="clearpage-brut.css?v=23">
     <script>(function(){try{var p=JSON.parse(localStorage.getItem('natladev-prefs')||'{}');var d=document.documentElement,t=p.theme;d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(p.font)d.dataset.font=p.font;if(p.textsize)d.dataset.textsize=p.textsize;if(p.spacing)d.dataset.spacing=p.spacing;if(p.tint){d.dataset.tint=p.tint;d.dataset.theme='light';}}catch(e){}})();</script>
     <script type="application/ld+json">
     {
@@ -37,7 +38,7 @@
     }
     </script>
 </head>
-<body>
+<body class="cp-brut ov-brut">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar">
         <div class="container">
@@ -81,12 +82,15 @@
                     <img class="dark-only" src="assets/clearpage/appstoremerch/white.svg" alt="Download on the App Store" data-i18n-alt="ov.badgeAlt" width="135" height="40">
                     <img class="light-only" src="assets/clearpage/appstoremerch/black.svg" alt="Download on the App Store" data-i18n-alt="ov.badgeAlt" width="135" height="40">
                 </a>
-                <a href="#devices" class="hero-more" data-i18n="ov.hero.more">See it in action ↓</a>
+                <a href="#features" class="hero-more" data-i18n="ov.hero.more">See it in action ↓</a>
             </div>
             </div>
             <div class="hero-demo ov-demo">
                 <div class="card-media phone-shot">
                     <img class="ov-shot" data-shot="listen" src="assets/ornivox/screens/en/listen.jpg" alt="Ornivox listening: a European Robin is singing now, 92 percent sure, after 12 minutes and five species." data-i18n-alt="ov.shot.listen" width="600" height="1305">
+                </div>
+                <div class="ov-watch">
+                    <img class="ov-shot" data-shot="watch" data-ext="webp" src="assets/ornivox/screens/en/watch.webp" alt="Ornivox on an Apple Watch, listening on its own: 120 species likely here, European Robin at 92 percent." data-i18n-alt="ov.shot.watch" width="750" height="1200" loading="lazy">
                 </div>
             </div>
         </div>
@@ -94,7 +98,6 @@
 
     <nav class="section-nav" aria-label="On this page" data-i18n-aria="ov.snav.aria">
         <div class="container">
-            <a href="#devices" data-i18n="ov.snav.see">See it</a>
             <a href="#features" data-i18n="ov.snav.feat">Features</a>
             <a href="#privacy" data-i18n="ov.snav.privacy">Privacy</a>
             <a href="#faq" data-i18n="ov.snav.faq">FAQ</a>
@@ -112,51 +115,69 @@
         </div>
     </div>
 
-    <section id="devices" class="section ba-section">
-        <div class="container">
-            <h2 data-i18n="ov.dev.h">On iPhone, iPad and Apple Watch</h2>
-            <p class="ba-intro" data-i18n="ov.dev.p">The whole identification runs on each device by itself. Leave the phone in your bag and listen from your wrist, with your hands free for binoculars.</p>
-            <div class="devices-film">
-                <video data-tour="devices" data-tour-dir="assets/ornivox/video/" controls muted playsinline preload="none" width="1920" height="1080" poster="assets/ornivox/video/devices-en.jpg" src="assets/ornivox/video/devices-en.mp4" aria-label="Ornivox shown side by side on an iPad, an iPhone and an Apple Watch: hearing a robin, its field-guide page, the birds likely nearby, and the journal" data-i18n-aria="ov.dev.alt"></video>
-            </div>
-        </div>
-    </section>
-
     <section id="features" class="section">
         <div class="container">
             <h2 data-i18n="ov.feat.h2">What it does</h2>
-            <div class="showcase">
-                <div class="card-media phone-shot showcase-phone">
-                    <img class="ov-shot" id="showcaseImg" data-shot="listen" src="assets/ornivox/screens/en/listen.jpg" alt="" width="600" height="1305">
+            <p class="ba-intro" data-i18n="ov.tour.p">One app, laid out for each screen: iPhone, iPad and Apple Watch. On iPhone Duo it follows the fold, closed, half open or fully open.</p>
+            <div class="tour">
+                <div class="devices-film tour-film">
+                    <video id="tourVideo" data-tour="tour" data-tour-dir="assets/ornivox/video/" muted playsinline loop preload="metadata" width="1920" height="1080" poster="assets/ornivox/video/tour-en.jpg" src="assets/ornivox/video/tour-en.mp4" aria-label="Ornivox on an iPhone, an iPad and an iPhone Duo at the same time, chapter by chapter: a robin singing, its field-guide page, the birds likely nearby, the journal and its map, a bird spoken aloud with the Apple Watch, and listening with no signal. The Duo opens, half-opens and closes along the way." data-i18n-aria="ov.tour.alt"></video>
+                    <button type="button" class="tour-listen" id="tourListen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><span data-i18n="ov.tour.listen">Describe aloud</span></button>
+                    <button type="button" class="tour-toggle" id="tourToggle" aria-pressed="false"><span class="tour-toggle-pause" data-i18n="ov.tour.pause">Pause</span><span class="tour-toggle-play" data-i18n="ov.tour.play">Play</span></button>
                 </div>
-                <p class="showcase-caption" id="showcaseCaption" aria-live="polite"></p>
-                <div class="showcase-list" role="tablist" aria-label="Features" data-i18n-aria="ov.snav.feat">
-                    <button type="button" role="tab" aria-selected="true" data-shot="listen">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="ov.sc.listen.h">Hear who's singing</strong><em class="sc-short" data-i18n="ov.sc.listen.s">Listen</em>
-                        <span class="sc-desc" data-i18n="ov.sc.listen.p">Tap the button and Ornivox listens in three-second windows, comparing each one with 6,500 species. The bird singing now appears large, with how sure it is.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="species">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="ov.sc.guide.h">A field guide in your pocket</strong><em class="sc-short" data-i18n="ov.sc.guide.s">Guide</em>
-                        <span class="sc-desc" data-i18n="ov.sc.guide.p">Every species has its own page: a photo, its family, conservation status, size, a short description, and when it's around where you are.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="nearby">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="ov.sc.nearby.h">Birds likely around you</strong><em class="sc-short" data-i18n="ov.sc.nearby.s">Nearby</em>
-                        <span class="sc-desc" data-i18n="ov.sc.nearby.p">Your place and the time of year narrow the results to birds that could really be here, so a song in a Berlin park won't come back as an American robin. Browse them before you hear one.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" role="tab" aria-selected="false" data-shot="journal">
-                        <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm-4 8H7v-2h6v2z"/></svg></span>
-                        <span class="sc-text"><strong data-i18n="ov.sc.journal.h">Your birding journal</strong><em class="sc-short" data-i18n="ov.sc.journal.s">Journal</em>
-                        <span class="sc-desc" data-i18n="ov.sc.journal.p">Birds it's sure about are saved with the place, the weather and a three-second recording. Add notes and photos, see them on a map, and ask Siri which birds you heard this week.</span>
-                        <i class="showcase-progress" aria-hidden="true"></i></span>
-                    </button>
+                <div class="tour-tabs" role="tablist" aria-label="Features" data-i18n-aria="ov.snav.feat">
+                <button type="button" role="tab" aria-selected="true" aria-controls="tourCaption" data-chapter="0">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span>
+                    <strong data-i18n="ov.sc.listen.h">Hear who's singing</strong><em class="sc-short" data-i18n="ov.sc.listen.s">Listen</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.listen.p">Tap the button and Ornivox listens in three-second windows, comparing each one with 6,500 species. The bird singing now appears large, with how sure it is.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="1">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span>
+                    <strong data-i18n="ov.sc.guide.h">A field guide in your pocket</strong><em class="sc-short" data-i18n="ov.sc.guide.s">Guide</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.guide.p2">Every species has its own page: a photo, its family, conservation status, size, when it's around, and what people call it where you live. Add your own name for it, too.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="2">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+                    <strong data-i18n="ov.sc.nearby.h">Birds likely around you</strong><em class="sc-short" data-i18n="ov.sc.nearby.s">Nearby</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.nearby.p">Your place and the time of year narrow the results to birds that could really be here, so a song in a Berlin park won't come back as an American robin. Browse them before you hear one.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="3">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm-4 8H7v-2h6v2z"/></svg></span>
+                    <strong data-i18n="ov.sc.journal.h">Your birding journal</strong><em class="sc-short" data-i18n="ov.sc.journal.s">Journal</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.journal.p2">Birds it's sure about are saved with the place, the weather and a three-second recording. Add notes and photos to any of them.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="4">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></span>
+                    <strong data-i18n="ov.sc.map.h">Where you heard them</strong><em class="sc-short" data-i18n="ov.sc.map.s">Map</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.map.p">Every bird in your journal keeps its place. See them all on a map, and open any one for its recording and the weather.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="5">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></span>
+                    <strong data-i18n="ov.sc.hands.h">Eyes up, hands free</strong><em class="sc-short" data-i18n="ov.sc.hands.s">Hands free</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.hands.p">Ornivox can say each new bird aloud, also with the screen locked, and the Apple Watch app identifies birds on its own. Leave the phone in your bag.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tourCaption" data-chapter="6">
+                    <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h3V12H2v10zm5 0h3V9H7v13zm5 0h3V6h-3v16zm5 0h3V2h-3v20z" opacity=".35"/><path d="M3.3 2.3 2 3.6l18.4 18.4 1.3-1.3z"/></svg></span>
+                    <strong data-i18n="ov.sc.offline.h">No signal? No problem</strong><em class="sc-short" data-i18n="ov.sc.offline.s">Offline</em>
+                    <span class="sc-desc" hidden data-i18n="ov.sc.offline.p">Identification runs entirely on your device, with no internet connection. Take it deep into the forest, up the mountain or out on the marsh.</span>
+                    <i class="tour-progress" aria-hidden="true"></i>
+                </button>
+                </div>
+                <div class="tour-caption" id="tourCaption" role="tabpanel" aria-live="polite">
+                    <strong></strong>
+                    <p></p>
                 </div>
             </div>
+            <ul class="tour-more">
+                <li><strong data-i18n="ov.more.siri.h">Ask Siri</strong> <span data-i18n="ov.more.siri.p">Start listening without touching the screen, or ask which birds you heard this week.</span></li>
+                <li><strong data-i18n="ov.more.week.h">Summarize your week</strong> <span data-i18n="ov.more.week.p">With Apple Intelligence, Ornivox writes a short summary of the birds in your journal, on your device.</span></li>
+            </ul>
         </div>
     </section>
 
@@ -237,23 +258,23 @@
         </div>
     </footer>
 
-    <script src="translations.js?v=40"></script>
+    <script src="translations.js?v=42"></script>
     <script src="i18n.js?v=4"></script>
     <script src="script.js?v=9"></script>
     <script src="prefs.js?v=14" defer></script>
     <script>
     // App screens follow the site language (assets/ornivox/screens/<lang>/; zh shows the English app).
     (function () {
-        const path = (lang, shot) => 'assets/ornivox/screens/' + lang + '/' + shot + '.jpg';
+        const path = (lang, shot, ext) => 'assets/ornivox/screens/' + lang + '/' + shot + '.' + (ext || 'jpg');
         const shots = document.querySelectorAll('img.ov-shot');
-        const set = lang => shots.forEach(img => { img.src = path(lang, img.dataset.shot); });
+        const set = lang => shots.forEach(img => { img.src = path(lang, img.dataset.shot, img.dataset.ext); });
         if (window.getSiteLang) set(window.getSiteLang());
         document.addEventListener('natladev:langchange', e => set(e.detail.lang));
         window.ornivoxShot = path;
     })();
     </script>
     <script>
-    // Section nav, feature showcase, scroll helpers and reveal (as on the ClearPage page).
+    // Section nav, the feature tour, scroll helpers and reveal (as on the ClearPage page).
     (function () {
         const root = document.documentElement;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -281,44 +302,102 @@
         };
         addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-        // Feature showcase: tabs swap the phone screen, auto-advance until touched.
-        const tabs = [...document.querySelectorAll('.showcase-list [role="tab"]')];
-        const img = document.getElementById('showcaseImg');
-        const cap = document.getElementById('showcaseCaption');
-        const MS = 5000; let i = 0, timer = null, auto = !reduce, inView = false;
-        document.querySelector('.showcase').style.setProperty('--sc-ms', MS + 'ms');
-        const lang = () => (window.getSiteLang && window.getSiteLang()) || 'en';
+        // What it does: one film, seven chapters. The tabs jump to a chapter
+        // and follow the film as it plays. It plays only while in view, never
+        // with Reduce Motion, and the button stops it for good.
+        const video = document.getElementById('tourVideo');
+        const tabs = [...document.querySelectorAll('.tour-tabs [role="tab"]')];
+        const cap = document.getElementById('tourCaption');
+        const toggle = document.getElementById('tourToggle');
+        const T = 4.4, X = 0.6, N = tabs.length;
+        let i = -1, paused = reduce, inView = false, speaking = false;
         function show(n) {
+            if (n === i) return;
             i = n;
             tabs.forEach((t, k) => {
                 t.setAttribute('aria-selected', String(k === n));
                 t.tabIndex = k === n ? 0 : -1;
-                const bar = t.querySelector('.showcase-progress'); bar.classList.remove('run'); void bar.offsetWidth;
-                if (k === n && auto && inView) bar.classList.add('run');
             });
-            const shot = tabs[n].dataset.shot;
-            cap.textContent = tabs[n].querySelector('.sc-desc').textContent;
-            img.alt = tabs[n].querySelector('strong').textContent;
-            const src = window.ornivoxShot(lang(), shot);
-            if (img.dataset.shot === shot && img.getAttribute('src') === src) return;
-            img.dataset.shot = shot;
-            if (reduce) { img.src = src; return; }
-            img.classList.add('is-swapping');
-            setTimeout(() => { img.src = src; img.classList.remove('is-swapping'); }, 200);
+            cap.querySelector('strong').textContent = tabs[n].querySelector('strong').textContent;
+            cap.querySelector('p').textContent = tabs[n].querySelector('.sc-desc').textContent;
         }
-        function schedule() { clearTimeout(timer); if (auto && inView) timer = setTimeout(() => { show((i + 1) % tabs.length); schedule(); }, MS); }
-        const stop = () => { auto = false; clearTimeout(timer); tabs.forEach(t => t.querySelector('.showcase-progress').classList.remove('run')); };
+        const chapterAt = t => Math.floor(((t + X / 2) % (N * T)) / T) % N;
+        function sync() {
+            if (!paused && inView && !speaking) video.play().catch(() => {}); else video.pause();
+            toggle.setAttribute('aria-pressed', String(paused));
+            toggle.hidden = reduce;
+        }
+        video.addEventListener('timeupdate', () => {
+            const t = video.currentTime, n = chapterAt(t);
+            show(n);
+            const p = Math.min(1, Math.max(0, (t - n * T) / (T - X)));
+            tabs[n].querySelector('.tour-progress').style.transform = 'scaleX(' + (video.paused ? 0 : p) + ')';
+            tabs.forEach((tb, k) => { if (k !== n) tb.querySelector('.tour-progress').style.transform = 'scaleX(0)'; });
+        });
+        function go(n) {
+            show(n);
+            // Paused: land on a settled frame of that chapter.
+            video.currentTime = n * T + (paused ? 1.5 : 0.05);
+        }
         tabs.forEach((t, k) => {
-            t.addEventListener('click', () => { stop(); show(k); });
+            t.addEventListener('click', () => go(k));
             t.addEventListener('keydown', e => {
                 const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-                if (!d) return; e.preventDefault(); stop(); const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus();
+                if (!d) return; e.preventDefault(); const n = (i + d + N) % N; go(n); tabs[n].focus();
             });
         });
-        new IntersectionObserver(ents => { inView = ents[0].isIntersecting; show(i); schedule(); }, { threshold: 0.5 })
-            .observe(document.querySelector('.showcase'));
-        show(0);
-        document.addEventListener('natladev:langchange', () => show(i));
+        toggle.addEventListener('click', () => { paused = !paused; sync(); });
+        // Tap the film, or the button, to hear what this chapter shows, in the
+        // page's language. The film holds still while it speaks, then goes on.
+        const listen = document.getElementById('tourListen');
+        const speech = window.speechSynthesis;
+        function stopDescribing() {
+            if (!speaking) return;
+            speaking = false; speech.cancel();
+            listen.setAttribute('aria-pressed', 'false'); sync();
+        }
+        function describe() {
+            if (speaking) return stopDescribing();
+            const n = Math.max(i, 0);
+            const lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+            const u = new SpeechSynthesisUtterance(tabs[n].querySelector('strong').textContent + '. ' + tabs[n].querySelector('.sc-desc').textContent);
+            u.lang = { en: 'en-US', es: 'es-ES', de: 'de-DE', zh: 'zh-CN' }[lang] || lang;
+            const voice = speech.getVoices().find(v => v.lang.toLowerCase().startsWith(lang));
+            if (voice) u.voice = voice;
+            u.rate = 0.95;
+            u.onend = u.onerror = () => { if (speaking) { speaking = false; listen.setAttribute('aria-pressed', 'false'); sync(); } };
+            speech.cancel();
+            speaking = true; listen.setAttribute('aria-pressed', 'true');
+            video.pause();
+            speech.speak(u);
+        }
+        if (speech) {
+            listen.addEventListener('click', describe);
+            video.addEventListener('click', describe);
+            tabs.forEach(t => t.addEventListener('click', stopDescribing));
+        } else listen.hidden = true;
+        new IntersectionObserver(ents => { inView = ents[0].isIntersecting; sync(); }, { threshold: 0.4 })
+            .observe(video);
+        // A new language swaps the film (script.js): pick up the same chapter.
+        // Swapping the source empties the element more than once, so a seek
+        // made on the first loadedmetadata is thrown away. Keep placing the
+        // time until the new film holds it, then stop listening.
+        document.addEventListener('natladev:langchange', () => {
+            const n = Math.max(i, 0), at = () => n * T + (paused ? 1.5 : 0.05);
+            let done = false;
+            const place = () => {
+                if (done || video.readyState < 1) return;
+                if (Math.abs(video.currentTime - at()) > 0.25) { video.currentTime = at(); return; }
+                done = true;
+                video.removeEventListener('canplay', place);
+                video.removeEventListener('seeked', place);
+                sync();
+            };
+            video.addEventListener('canplay', place);
+            video.addEventListener('seeked', place);
+            i = -1; show(n);
+        });
+        show(0); sync();
 
         if (!reduce && 'IntersectionObserver' in window) {
             const rv = new IntersectionObserver(ents => ents.forEach(en => {
