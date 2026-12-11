@@ -1,8 +1,10 @@
 /* =====================================================================
-   Neobrutalist layer: ClearPage, home (About, Work, Connect) and Support.
+   Neobrutalist layer: ClearPage, Ornivox, home (About, Work, Connect) and Support.
    Pages opt in with <body class="cp-brut">.
-   One direction for every section: cream paper, ink lines, hard shadows,
-   ClearPage pastels. Reading preferences (theme, tint, font, size,
+   One direction for every section: white paper, ink lines, hard shadows,
+   ClearPage pastels. The signature is ClearPage's letter anchors: b, d, p
+   and q keep their colors in headings, and those four colors drive the
+   shadows, the stripe under each heading and the little letter tiles. Reading preferences (theme, tint, font, size,
    spacing) keep working: tokens follow [data-theme] and [data-tint].
    ===================================================================== */
 
@@ -22,31 +24,45 @@
     --cp-r-lg: 16px;
 }
 
-/* Dark theme: dark paper, cream lines and shadows */
+/* The four letter-anchor colors (as in ClearPage and the .a-b … .a-q rules):
+   deep on light paper, light on dark paper */
+:root {
+    --anc-b: #7ab0e0; --anc-d: #4cc8ba; --anc-p: #ec8fb0; --anc-q: #edc24e;
+}
+:root[data-theme="light"] {
+    --anc-b: #2f5e90; --anc-d: #15756d; --anc-p: #a23d68; --anc-q: #856712;
+}
+
+/* Dark theme: dark paper, cream lines */
 :root .cp-brut {
     --cp-line: #f3ead3;
     --cp-paper: #1f2024;
     --cp-card: #2a2b31;
     --cp-copper: #e5a56b;         /* readable copper on dark */
-    --cp-mark-from: 80%;          /* marker sits low: an underline, so cream text stays readable */
-    --cp-mark: rgba(229, 165, 107, 0.55);
 }
 
-/* Light theme (and every tint): cream paper, ink lines */
+/* Light theme (and every tint): white paper, ink lines */
 :root[data-theme="light"] .cp-brut {
     --cp-line: #262629;
-    --cp-paper: #faf2de;
-    --cp-card: #fffdf6;
-    --cp-copper: #9a4a00;         /* hot copper darkened for 5:1 on cream */
-    --cp-mark-from: 56%;
+    --cp-paper: #f7f7f5;
+    --cp-card: #ffffff;
+    --cp-copper: #9a4a00;         /* hot copper darkened for 5:1 on the paper */
 }
 
-:root .cp-brut {
-    --cp-border: var(--cp-bw) solid var(--cp-line);
-    --cp-shadow-sm: 3px 3px 0 0 var(--cp-line);
-    --cp-shadow: 4px 4px 0 0 var(--cp-line);
-    --cp-shadow-lg: 6px 6px 0 0 var(--cp-line);
-    --cp-shadow-hover: 2px 2px 0 0 var(--cp-line);
+:root .cp-brut { --cp-border: var(--cp-bw) solid var(--cp-line); }
+
+/* Hard shadows in an anchor color, one per section, instead of plain ink.
+   The tokens are declared again on each section so its color reaches them. */
+.cp-brut                                     { --cp-sh: var(--anc-b); }
+.cp-brut #features, .cp-brut #about,  .cp-brut #faq      { --cp-sh: var(--anc-b); }
+.cp-brut #math,     .cp-brut #socials, .cp-brut #privacy { --cp-sh: var(--anc-p); }
+.cp-brut #new,      .cp-brut #support                    { --cp-sh: var(--anc-q); }
+.cp-brut #together, .cp-brut #work,   .cp-brut #get      { --cp-sh: var(--anc-d); }
+.cp-brut, .cp-brut .section {
+    --cp-shadow-sm: 3px 3px 0 0 var(--cp-sh);
+    --cp-shadow: 4px 4px 0 0 var(--cp-sh);
+    --cp-shadow-lg: 6px 6px 0 0 var(--cp-sh);
+    --cp-shadow-hover: 2px 2px 0 0 var(--cp-sh);
 }
 
 /* Site tokens on this page: brand colors instead of the site's blue */
@@ -67,12 +83,12 @@
     --accent-rgb: 229, 165, 107;
 }
 :root[data-theme="light"]:not([data-tint]) {
-    --primary: #faf2de;
-    --bg-dark: #faf2de;
-    --bg-darker: #fffdf6;
-    --panel-bg: #fffdf6;
-    --nav-bg: rgba(250, 242, 222, 0.9);
-    --nav-bg-solid: rgba(250, 242, 222, 0.98);
+    --primary: #f7f7f5;
+    --bg-dark: #f7f7f5;
+    --bg-darker: #ffffff;
+    --panel-bg: #ffffff;
+    --nav-bg: rgba(247, 247, 245, 0.9);
+    --nav-bg-solid: rgba(247, 247, 245, 0.98);
 }
 :root[data-theme="light"] {
     --text: #262629;
@@ -80,7 +96,7 @@
     --accent: #9a4a00;
     --accent-light: #9a4a00;
     --cta-bg: #b85c00;
-    --cta-text: #fffdf6;
+    --cta-text: #ffffff;
     --accent-rgb: 154, 74, 0;
 }
 :root[data-theme="light"][data-tint] .cp-brut { --cp-paper: var(--primary); }
@@ -99,7 +115,6 @@
 .cp-brut #work     { --cp-sec: var(--cp-sky); }
 .cp-brut #socials  { --cp-sec: var(--cp-lilac); }
 .cp-brut #support  { --cp-sec: var(--cp-peach); }
-:root[data-theme="light"] .cp-brut .section { --cp-mark: var(--cp-sec); }
 
 /* Ornivox keeps its own pastels inside the same system */
 .cp-brut.ov-brut #features { --cp-sec: var(--cp-lilac); }
@@ -107,7 +122,6 @@
 .cp-brut.ov-brut #faq      { --cp-sec: var(--cp-butter); }
 .cp-brut.ov-brut #get      { --cp-sec: var(--cp-lilac); }
 .cp-brut.ov-brut .cta-band > .container { background: var(--cp-lilac); }
-.cp-brut.ov-brut .cta-band h2 { --cp-mark: var(--cp-sky); }
 .cp-brut.ov-brut .tour-film video { background: #e9e4fb; }
 
 /* Ornivox hero: the Apple Watch stands in front of the iPhone.
@@ -149,8 +163,7 @@
 .cp-brut .section > .container { max-width: 1040px; }
 .cp-brut .ba-section { text-align: left; }
 
-/* One heading: bold, sentence case, a pastel marker behind the words
-   (the line height is fixed so the marker repeats on each line) */
+/* One heading: bold, sentence case, the four anchor colors as a stripe under it */
 .cp-brut .section h2 {
     width: fit-content;
     max-width: 100%;
@@ -160,11 +173,28 @@
     font-weight: 800;
     letter-spacing: -0.015em;
     line-height: 1.2;
-    background: linear-gradient(transparent var(--cp-mark-from), var(--cp-mark) var(--cp-mark-from), var(--cp-mark) 94%, transparent 94%) 0 0 / 100% 1.2em repeat-y;
-    background-size: 100% 1lh;
-    padding: 0 0.15em;
-    margin-left: -0.15em;
 }
+.cp-brut .section h2::after {
+    content: '';
+    display: block;
+    width: 112px;
+    height: 8px;
+    margin-top: 0.45em;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--anc-b) 0 25%, var(--anc-d) 25% 50%, var(--anc-p) 50% 75%, var(--anc-q) 75% 100%);
+}
+.cp-brut .cta-band h2::after { margin-left: auto; margin-right: auto; }
+
+/* Letter anchors in headings (wrapped by script.js). They keep the heading's
+   weight; on a fill that is light in both themes they take the deep colors. */
+h1 .anchor, h2 .anchor, h3 .anchor { font-weight: inherit; }
+.cp-brut .cta-band, .cp-brut .give-action, .cp-brut .readers-card, .cp-brut .newsletter-card, .cp-brut .hero-app, .cp-brut .sec-kicker {
+    --anc-b: #2f5e90; --anc-d: #15756d; --anc-p: #a23d68; --anc-q: #856712;
+}
+.cp-brut .cta-band .a-b, .cp-brut .give-action .a-b, .cp-brut .readers-card .a-b, .cp-brut .newsletter-card .a-b { color: #2f5e90; }
+.cp-brut .cta-band .a-d, .cp-brut .give-action .a-d, .cp-brut .readers-card .a-d, .cp-brut .newsletter-card .a-d { color: #15756d; }
+.cp-brut .cta-band .a-p, .cp-brut .give-action .a-p, .cp-brut .readers-card .a-p, .cp-brut .newsletter-card .a-p { color: #a23d68; }
+.cp-brut .cta-band .a-q, .cp-brut .give-action .a-q, .cp-brut .readers-card .a-q, .cp-brut .newsletter-card .a-q { color: #856712; }
 .cp-brut .ai-hero h2 { font-weight: 500; margin: 0; }
 .cp-brut .ai-hero h2 strong { font-weight: 800; }
 .cp-brut .cta-band h2 { margin: 0 auto 1rem; }
@@ -341,7 +371,7 @@
     border-radius: var(--cp-r-lg);
     box-shadow: var(--cp-shadow-lg);
 }
-.cp-brut .cta-band h2 { color: var(--cp-ink-fixed); --cp-mark: var(--cp-butter); --cp-mark-from: 56%; }
+.cp-brut .cta-band h2 { color: var(--cp-ink-fixed); }
 .cp-brut .cta-band p { color: #3d4045; }
 /* The band is always light, so it always shows the black badge */
 .cp-brut .cta-band .dark-only { display: none !important; }
@@ -384,34 +414,60 @@
 .cp-brut .prefs-toggle:active,
 .cp-brut .dl-bar a:active { transform: translate(4px, 4px); box-shadow: none; }
 
-/* ---------- Decoration: a few stars, never behind text ---------- */
+/* ---------- Syllables (script.js): dys·lex·i·a, one color per syllable ---------- */
+.syl-word { white-space: nowrap; }
+.syl { color: var(--anc-b); }
+.syl:nth-child(even) { color: var(--anc-p); }
+.syl + .syl::before {
+    content: '·';
+    content: '·' / '';
+    margin: 0 0.08em;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+.cp-brut .sec-kicker .syl + .syl::before,
+.cp-brut .hero-app .syl + .syl::before { color: #4b4d55; }
+
+/* ---------- Decoration: letter tiles d, p, q and one star, never behind text ---------- */
 .cp-brut .why-strip .container,
 .cp-brut .hero-demo { position: relative; }
 .cp-brut .why-line::before,
 .cp-brut .cta-band > .container::before,
 .cp-brut .cta-band > .container::after,
 .cp-brut .hero-demo::after {
-    content: '';
     position: absolute;
-    width: 30px;
-    height: 30px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    padding: 0.1rem 0.5rem 0.2rem;
     pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z' fill='%23fbe7a6' stroke='%23262629' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: #ffffff;
+    border: 2px solid #262629;
+    border-radius: 10px;
+    box-shadow: 2px 2px 0 0 #262629;
+    font: 800 1.15rem/1.2 var(--font-display);
 }
 .cp-brut .why-line { position: relative; display: inline-block; }
-.cp-brut .why-line::before { left: -42px; top: -10px; transform: rotate(-12deg); }
-.cp-brut.cp-brut .cta-band > .container::before { display: block; margin: 0; height: 38px; right: 24px; top: -16px; width: 38px; height: 38px; transform: rotate(10deg); }
-.cp-brut .cta-band > .container::after { left: 22px; bottom: -14px; width: 24px; height: 24px; transform: rotate(-8deg); }
-.cp-brut .hero-demo::after { right: -6px; top: -18px; width: 36px; height: 36px; }
+.cp-brut.cp-brut .why-line::before {
+    content: '';
+    width: 30px; height: 30px; min-width: 0; padding: 0;
+    left: -42px; top: -10px; transform: rotate(-12deg);
+    border: 0; border-radius: 0; box-shadow: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z' fill='%23fbe7a6' stroke='%23262629' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cp-brut.cp-brut .cta-band > .container::before { display: grid; content: 'p'; color: #a23d68; margin: 0; width: auto; height: auto; right: 24px; top: -18px; font-size: 1.35rem; transform: rotate(8deg); }
+.cp-brut .cta-band > .container::after { content: 'q'; color: #856712; left: 22px; bottom: -16px; transform: rotate(-6deg); }
+.cp-brut .hero-demo::after { content: 'd'; color: #15756d; right: -6px; top: -18px; font-size: 1.35rem; }
 
 /* ---------- What it does: one film, seven chapter tabs ---------- */
 .cp-brut .tour-film { position: relative; }
-.cp-brut .tour-film video { background: #faf2de; }
+.cp-brut .tour-film video { background: #faf2de; }   /* the films are cream inside */
 .cp-brut .tour-toggle {
     position: absolute; right: 14px; bottom: 14px;
     padding: 0.35rem 0.9rem;
     font: inherit; font-size: 0.85rem; font-weight: 700;
-    color: var(--cp-ink-fixed); background: #fffdf6;
+    color: var(--cp-ink-fixed); background: #ffffff;
     border: 2px solid #262629; border-radius: 999px;
     box-shadow: 3px 3px 0 0 #262629; cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -421,7 +477,7 @@
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.35rem 0.9rem 0.35rem 0.7rem;
     font: inherit; font-size: 0.85rem; font-weight: 700;
-    color: var(--cp-ink-fixed); background: #fffdf6;
+    color: var(--cp-ink-fixed); background: #ffffff;
     border: 2px solid #262629; border-radius: 999px;
     box-shadow: 3px 3px 0 0 #262629; cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -517,7 +573,7 @@
 }
 .cp-brut .sec-kicker-icon {
     display: grid; place-items: center; width: 34px; height: 34px;
-    background: #fffdf6; border: var(--cp-border); border-color: #262629; border-radius: 50%;
+    background: #ffffff; border: var(--cp-border); border-color: #262629; border-radius: 50%;
 }
 .cp-brut .sec-kicker-icon svg { width: 18px; height: 18px; fill: #262629; }
 
@@ -559,7 +615,7 @@
 .cp-brut .readers-card { margin-top: 1.75rem; background: var(--cp-peach); color: var(--cp-ink-fixed); }
 .cp-brut .readers-card h3 { color: var(--cp-ink-fixed); font-weight: 800; }
 .cp-brut .readers-card p { color: #3d3a36; }
-.cp-brut .readers-card .team-role { background: #fffdf6; color: var(--cp-ink-fixed); }
+.cp-brut .readers-card .team-role { background: #ffffff; color: var(--cp-ink-fixed); }
 .cp-brut .readers-card .team-role span[aria-hidden] { color: #c0392b; }
 .cp-brut .readers-card { align-items: flex-start; }
 .cp-brut .readers-photo { width: 180px; height: 180px; background: #fff; }
@@ -568,7 +624,7 @@
 .cp-brut .readers-ideas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .cp-brut .readers-ideas li {
     padding: 0.35rem 0.85rem; border: 2px solid #262629; border-radius: 999px;
-    background: #fffdf6; color: #262629; font-size: 0.92rem; font-weight: 600;
+    background: #ffffff; color: #262629; font-size: 0.92rem; font-weight: 600;
     box-shadow: 2px 2px 0 0 #262629;
 }
 
@@ -667,10 +723,10 @@
 .cp-brut .newsletter-title { color: var(--cp-ink-fixed); font-weight: 800; }
 .cp-brut .newsletter-lead { margin: 0; max-width: 520px; color: #3d3a36; }
 .cp-brut .newsletter-fine { color: #3d3a36; }
-.cp-brut .newsletter-badge { background: #fffdf6; color: var(--cp-ink-fixed); border: 2px solid #262629; box-shadow: 2px 2px 0 0 #262629; }
+.cp-brut .newsletter-badge { background: #ffffff; color: var(--cp-ink-fixed); border: 2px solid #262629; box-shadow: 2px 2px 0 0 #262629; }
 .cp-brut .newsletter-form { max-width: 520px; }
 .cp-brut .newsletter-form input {
-    background: #fffdf6; color: #262629;
+    background: #ffffff; color: #262629;
     border: 2px solid #262629; border-radius: var(--cp-r);
 }
 .cp-brut .newsletter-form input:focus { box-shadow: 3px 3px 0 0 #262629; }
@@ -699,7 +755,7 @@
 .cp-brut .give-action.tile-star-ov { background: var(--cp-lilac); }
 .cp-brut .give-action h3 { color: var(--cp-ink-fixed); font-weight: 800; }
 .cp-brut .give-action p { color: #3d3a36; }
-.cp-brut .give-action .tile-icon { background: #fffdf6; color: var(--cp-ink-fixed); border: 2px solid #262629; box-shadow: 2px 2px 0 0 #262629; }
+.cp-brut .give-action .tile-icon { background: #ffffff; color: var(--cp-ink-fixed); border: 2px solid #262629; box-shadow: 2px 2px 0 0 #262629; }
 .cp-brut .give-action:hover { background-color: inherit; transform: translate(3px, 3px); box-shadow: var(--cp-shadow-hover); }
 .cp-brut .give-action.tile-coffee:hover { background: var(--cp-peach); }
 .cp-brut .give-action.tile-star:hover { background: var(--cp-butter); }
@@ -712,3 +768,30 @@
     .cp-brut .newsletter-form button:hover { transform: none; }
     .cp-brut .standalone-line { transform: none; }
 }
+
+
+/* =====================================================================
+   Legal and help pages (privacy, Impressum, cookies, accessibility, 404):
+   <body class="legal">. Plain on purpose: the brand colors, Poppins and the
+   letter anchors, left-aligned headings with the stripe, and nothing else.
+   ===================================================================== */
+.legal .section > .container { max-width: 760px; }
+.legal .section h2 {
+    margin: 0 0 2rem;
+    text-align: left;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+.legal .section h2::after {
+    content: '';
+    display: block;
+    width: 112px;
+    height: 8px;
+    margin-top: 0.45em;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--anc-b) 0 25%, var(--anc-d) 25% 50%, var(--anc-p) 50% 75%, var(--anc-q) 75% 100%);
+}
+.legal .about-content { max-width: none; margin: 0; text-align: left; }
+.legal .about-content h3 { font-weight: 800; }
+.legal .about-content a { color: var(--accent); text-underline-offset: 0.15em; }
