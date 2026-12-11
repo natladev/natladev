@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Update your pony egg with a computer and a USB cable.">
+    <meta name="robots" content="noindex">
+    <title>My Pony Egg | Natalia Andrzejewski</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="clearpage-brut.css?v=27">
+    <script>(function(){try{var p=JSON.parse(localStorage.getItem('natladev-prefs')||'{}');var d=document.documentElement,t=p.theme;d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(p.font)d.dataset.font=p.font;if(p.textsize)d.dataset.textsize=p.textsize;if(p.spacing)d.dataset.spacing=p.spacing;if(p.tint){d.dataset.tint=p.tint;d.dataset.theme='light';}}catch(e){}})();</script>
+    <style>
+        .egg-pic { display: block; margin: 0 auto; width: 100%; max-width: 230px; height: auto; }
+        .egg-steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 2rem; padding: 0; }
+        .egg-steps li, .egg-box { background: var(--cp-card); border: var(--cp-border); border-radius: var(--cp-r); box-shadow: var(--cp-shadow); padding: 1.25rem; }
+        .egg-steps .n { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--cp-ink-fixed); background: var(--cp-butter); color: var(--cp-ink-fixed); font-weight: 700; }
+        .egg-steps li { display: grid; grid-template-columns: auto 1fr; gap: .5rem .75rem; align-items: center; align-content: start; }
+        .egg-steps h3 { margin: 0; }
+        .egg-steps p { grid-column: 1 / -1; margin: 0; }
+        @media (max-width: 759px) { .cp-brut .egg-pic { max-width: 150px; } .egg-letter { padding: 1.5rem; } }
+        .egg-letter { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: center; max-width: 900px; margin: 2rem auto 0; padding: 1.75rem 2rem; text-align: left; background: var(--cp-card); border: var(--cp-border); border-radius: var(--cp-r-lg); box-shadow: 6px 6px 0 0 var(--anc-p); font-size: 1.15rem; line-height: 1.7; }
+        .egg-letter p { margin: 0 0 .75rem; }
+        .egg-letter .dear { font-weight: 700; font-size: 1.3rem; }
+        .egg-from { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+        .egg-nat { width: 112px; height: 112px; border: var(--cp-border); border-radius: 50%; }
+        @media (min-width: 760px) { .egg-letter { grid-template-columns: 1fr 2fr; } }
+        .egg-from strong { font-size: 1.3rem; }
+        .egg-write { margin-left: auto; padding: .6rem 1.2rem; min-height: 44px; font-weight: 700; text-decoration: none; color: var(--cp-ink-fixed); background: var(--cp-sky); border: 2px solid var(--cp-ink-fixed); border-radius: var(--cp-r); }
+        .egg-letter a:not(.egg-write) { color: var(--cp-copper); }
+        .egg-video::cue { font-size: 1.1em; background: rgba(0, 0, 0, .8); }
+        .egg-video { display: block; width: 100%; max-width: 290px; height: auto; margin: 0 auto; border: var(--cp-border); border-radius: var(--cp-r); background: #000; }
+        .cp-brut .hero { padding: 3rem 0 2rem; }
+        .cp-brut #support, .cp-brut #faq { padding: 2rem 0; }
+        .egg-two { display: grid; gap: 2.5rem; align-items: center; margin-top: 1.5rem; }
+        .egg-two .egg-steps { margin: 0 0 2rem; }
+        @media (min-width: 900px) { .egg-two { grid-template-columns: 1fr 290px; } }
+        .egg-box { text-align: center; max-width: 640px; margin: 0 auto; }
+        .egg-box p { margin: 0; font-size: 1.1rem; }
+        /* The ClearPage page's star, on the corners of the box. */
+        .egg-stars { position: relative; }
+        .egg-stars::before, .egg-stars::after { content: ''; position: absolute; pointer-events: none; background-repeat: no-repeat; }
+        .egg-stars::before { width: 92px; height: 78px; left: -28px; top: -32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z' fill='%23fbe7a6' stroke='%23262629' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z' fill='%239cc3f0' stroke='%23262629' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 54px, 34px; background-position: 0 0, 54px 40px; }
+        .egg-stars::after { width: 88px; height: 80px; right: -24px; bottom: -28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z' fill='%23fbe7a6' stroke='%23262629' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z' fill='%23f2a3c4' stroke='%23262629' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 48px, 34px; background-position: 40px 32px, 4px 2px; }
+        .egg-box .egg-go { margin-top: 1.25rem; }
+        .egg-box #eggGo, .egg-box a.egg-go { margin-top: 0; }
+        @media (min-width: 640px) { #wayFile .egg-steps { grid-template-columns: 1fr 1fr; } }
+        .egg-box p + p { margin-top: .75rem; }
+        .egg-go { display: inline-grid; place-items: center; text-decoration: none; font: inherit; font-size: 1.2rem; font-weight: 700; min-height: 56px; padding: .7rem 2rem; cursor: pointer; color: var(--cp-ink-fixed); background: var(--cp-butter); border: 2px solid var(--cp-ink-fixed); border-radius: var(--cp-r); box-shadow: 4px 4px 0 0 var(--cp-sh); }
+        .egg-go:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 var(--cp-sh); }
+        .egg-go:focus-visible { outline: 3px solid var(--cp-line); outline-offset: 3px; }
+        .egg-bar { height: 26px; margin-top: 1.25rem; border: var(--cp-border); border-radius: 13px; overflow: hidden; background: var(--cp-paper); }
+        .egg-bar i { display: block; height: 100%; width: 0; background: var(--cp-copper); }
+        .egg-other { display: block; margin: 1.5rem auto 0; padding: .7rem 1rem; min-height: 44px; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+        .egg-other[hidden], .egg-box[hidden], .egg-box [hidden] { display: none; }
+    </style>
+</head>
+<body class="cp-brut">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">nat</a>
+            <div class="nav-right">
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="index.html#work" data-i18n="nav.work">Work</a></li>
+                    <li><a href="clearpage.html" data-i18n="nav.dyslexia">Dyslexia</a></li>
+                    <li><a href="ornivox.html" data-i18n="nav.birds">Birdsong</a></li>
+                    <li><a href="support.html" data-i18n="nav.support">Support</a></li>
+                    <li><a href="index.html#socials" data-i18n="nav.connect">Connect</a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language / Idioma / Sprache / 语言">
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="es">ES</button>
+                    <button type="button" class="lang-btn" data-lang="de">DE</button>
+                    <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hans">中文</button>
+                </div>
+                <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+    <header class="hero" id="main">
+        <div class="container">
+            <h1>My Pony Egg</h1>
+            <p class="subtitle" data-i18n="egg.hero.sub">New tricks and fixes for your pony egg. All you need is a computer and a USB cable.</p>
+            <div class="egg-letter" id="letter">
+            <svg class="egg-pic" viewBox="0 0 240 290" aria-hidden="true">
+                <defs>
+                    <linearGradient id="eggCase" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#5a5a62"/><stop offset=".4" stop-color="#34343a"/><stop offset="1" stop-color="#19191c"/></linearGradient>
+                    <linearGradient id="eggRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0d"/><stop offset="1" stop-color="#55555d"/></linearGradient>
+                </defs>
+                <g stroke="var(--cp-line)" stroke-width="4">
+                    <path d="M120 5a21 21 0 1 1 0 42a21 21 0 1 1 0-42ZM120 16a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z" fill="#6b6b73" fill-rule="evenodd"/>
+                    <circle cx="21" cy="140" r="9" fill="#44444b"/><circle cx="17" cy="172" r="9" fill="#44444b"/>
+                    <path d="M120 38C184 38 222 98 222 178C222 244 184 280 120 280C56 280 18 244 18 178C18 98 56 38 120 38Z" fill="url(#eggCase)"/>
+                </g>
+                <path d="M66 82C80 62 98 53 120 53C142 53 160 62 174 82" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+                <rect x="53" y="95" width="134" height="154" rx="32" fill="url(#eggRim)"/>
+                <rect x="60" y="102" width="120" height="140" rx="25" fill="#000"/>
+                <image href="assets/ponyegg/pony.webp" x="68" y="120" width="104" height="104"/>
+            </svg>
+                <div>
+                <p class="dear" data-i18n="egg.l.dear">Dear owner of the pony egg,</p>
+                <p data-i18n="egg.l.glad">I am so glad you are updating it, because it means this toy is still being played with!</p>
+                <p><span data-i18n="egg.l.easy">It is very easy. Just follow the steps below.</span> <span><a href="#video" data-i18n="egg.l.video">Or watch the video, where I do it with you.</a></span></p>
+                <p data-i18n="egg.l.help">And if you have any trouble, write to me!</p>
+                <div class="egg-from">
+                    <img class="egg-nat" src="assets/ponyegg/nat-egg.webp?v=3" alt="Nat smiles and holds the pony egg. Its screen says Update, with a white circle." data-i18n-alt="egg.l.photo" width="900" height="900">
+                    <strong>Nat</strong>
+                    <a class="egg-write" href="mailto:natiosdev@gmail.com?subject=Pony%20egg" data-i18n="egg.l.write">Write to Nat</a>
+                </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="support" class="section">
+        <div class="container">
+            <h2 data-i18n="egg.h2">Update your egg</h2>
+            <div class="egg-box" id="eggPhone" hidden><p data-i18n="egg.phone">Please open this page on a Mac or Windows computer. A phone or tablet can’t update the egg.</p></div>
+            <div id="wayFile">
+            <div class="egg-two">
+            <div>
+            <ol class="egg-steps">
+                <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="egg.f1.h">Download the update</h3><p data-i18n="egg.f1.p">Press the button below. The file is called PonyEgg.update and lands in your Downloads folder. You don’t need to open it.</p></li>
+                <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="egg.f2.h">Connect the egg</h3><p data-i18n="egg.f2.p">Use a USB cable. If your Mac asks, press Allow. Then hold the top button on the left for three seconds, until you see an arrow on the egg.</p></li>
+                <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="egg.f3.h">Drag the file onto PONY EGG</h3><p data-i18n="egg.f3.p">The egg now appears on your computer like a USB stick. On a Mac, look on the desktop or in the Finder. On Windows, look in the Explorer.</p></li>
+                <li><span class="n" aria-hidden="true">4</span><h3 data-i18n="egg.f4.h">Wait for the pony</h3><p data-i18n="egg.f4.p">It takes about two minutes, and the egg shows how far it is. Then the pony is back. Your Mac may say that the disk was not ejected properly. That is fine.</p></li>
+            </ol>
+            <div class="egg-box egg-stars">
+                <a class="egg-go" href="assets/ponyegg/PonyEgg.update" download data-i18n="egg.download">Download update</a>
+            </div>
+            </div>
+            <div id="video">
+            <video class="egg-video" id="eggFilm" controls playsinline muted preload="none" width="720" height="1280" poster="assets/ponyegg/update.jpg" src="assets/ponyegg/update.mp4" aria-label="Watch the video" data-i18n-aria="egg.v.h">
+                <track kind="subtitles" srclang="en" label="English" src="assets/ponyegg/update-en.vtt">
+                <track kind="subtitles" srclang="es" label="Español" src="assets/ponyegg/update-es.vtt">
+                <track kind="subtitles" srclang="de" label="Deutsch" src="assets/ponyegg/update-de.vtt">
+                <track kind="subtitles" srclang="zh-Hans" label="中文" src="assets/ponyegg/update-zh.vtt">
+            </video>
+            </div>
+            </div>
+            <button type="button" class="egg-other" data-way="wayButton" data-i18n="egg.tobutton" hidden>Update with one button instead</button>
+            </div>
+            <div id="wayButton" hidden>
+            <ol class="egg-steps">
+                <li><span class="n" aria-hidden="true">1</span><h3 data-i18n="egg.s1.h">Connect the egg</h3><p data-i18n="egg.s1.p">Use a USB cable between the egg and this computer. If your Mac asks, press Allow. Some cables can only charge. If the egg doesn’t appear, try another one.</p></li>
+                <li><span class="n" aria-hidden="true">2</span><h3 data-i18n="egg.s2.h">Choose it in the list</h3><p data-i18n="egg.s2.p">Press the button below. Your browser shows a small list. Choose “USB JTAG/serial debug unit” and press Connect. That is your egg.</p></li>
+                <li><span class="n" aria-hidden="true">3</span><h3 data-i18n="egg.s3.h">Wait for the pony</h3><p data-i18n="egg.s3.p">It takes about a minute. The screen stays dark until the pony is back.</p></li>
+            </ol>
+            <div class="egg-box egg-stars" id="egg">
+                <div role="status">
+                    <p data-state="connecting" hidden data-i18n="egg.connecting">Saying hello to your egg…</p>
+                    <p data-state="writing" hidden data-i18n="egg.writing">Updating. Please leave the cable in.</p>
+                    <p data-state="done" hidden data-i18n="egg.done">Done! Your pony is back. If the screen stays dark, unplug the cable and press the bottom button on the left.</p>
+                    <p data-state="notfound" hidden data-i18n="egg.notfound">No egg was chosen. Check the cable, then try again.</p>
+                    <p data-state="busy" hidden data-i18n="egg.busy">Another program or browser tab is using the egg. Close it, then try again.</p>
+                    <p data-state="offline" hidden data-i18n="egg.offline">The new software could not be loaded. Check your internet connection, then try again.</p>
+                    <p data-state="failed" hidden data-i18n="egg.failed">That didn’t work, but your egg is not broken. Unplug the cable, plug it in again and try once more.</p>
+                </div>
+                <div class="egg-bar" id="eggBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria="egg.h2" aria-label="Update your egg" hidden><i></i></div>
+                <button type="button" class="egg-go" id="eggGo" data-i18n="egg.go">Update my egg</button>
+                <button type="button" class="egg-go" id="eggAgain" data-i18n="egg.again" hidden>Try again</button>
+            </div>
+            <button type="button" class="egg-other" data-way="wayFile" data-i18n="egg.tofile">Download a file instead</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 data-i18n="egg.faq">Good to know</h2>
+            <div class="faq-accordion">
+                <details class="faq-item"><summary data-i18n="egg.q1">Does the pony forget its name?</summary><p data-i18n="egg.a1">No. The name, the colors and the tricks stay on the egg, and they are also kept in ClearPage.</p></details>
+                <details class="faq-item"><summary data-i18n="egg.q2">What if the cable comes out halfway?</summary><p data-i18n="egg.a2">Nothing is broken. Plug it in again and start the update once more. Until then the screen may stay dark.</p></details>
+                <details class="faq-item"><summary data-i18n="egg.q3">My computer doesn’t find the egg</summary><p data-i18n="egg.a3">Try another cable first, because some can only charge. Unplug the egg, plug it in again and start over.</p></details>
+                <details class="faq-item"><summary data-i18n="egg.q5">The egg shows a question mark</summary><p data-i18n="egg.a5">The file on it is not an update for the pony. Drag PonyEgg.update from your Downloads folder onto PONY EGG.</p></details>
+                <details class="faq-item"><summary data-i18n="egg.q4">What does this page send?</summary><p data-i18n="egg.a4">It loads the egg’s software from natladev.com and puts it on the egg. Nothing about your child or your egg is sent.</p></details>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.75rem; font-size: 0.95rem;" data-i18n="footer.projects">Projects</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="clearpage.html" style="color: var(--text-muted); text-decoration: none;">ClearPage</a></li>
+                        <li><a href="support.html" style="color: var(--text-muted); text-decoration: none;" data-i18n="footer.support">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.75rem; font-size: 0.95rem;" data-i18n="footer.connect">Connect</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="https://www.linkedin.com/in/natladev/" target="_blank" rel="noopener" style="color: var(--text-muted); text-decoration: none;">LinkedIn</a></li>
+                        <li><a href="https://ko-fi.com/natladev" target="_blank" rel="noopener" style="color: var(--text-muted); text-decoration: none;">Ko-fi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent); margin-bottom: 0.75rem; font-size: 0.95rem;" data-i18n="footer.accessibility">Accessibility</h4>
+                    <ul style="list-style: none;">
+                        <li><span style="color: var(--text-muted);" data-i18n="footer.readingPrefs">Reading preferences</span><br><span style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="footer.checkBottom">Check bottom right ↓</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                <p data-i18n="footer.copyright">&copy; 2026 Natalia Andrzejewski. Built with care.</p>
+                <p class="legal-links"><a href="impressum.html" data-i18n="footer.impressum">Impressum</a> · <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutzerklärung</a> · <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js?v=45"></script>
+    <script src="i18n.js?v=4"></script>
+    <script src="script.js?v=13"></script>
+    <script src="prefs.js?v=14" defer></script>
+    <script type="module" src="assets/ponyegg/update.js?v=3"></script>
+</body>
+</html>

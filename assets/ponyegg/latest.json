@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "address": 0,
+      "file": "bootloader.bin"
+    },
+    {
+      "address": 32768,
+      "file": "partitions.bin"
+    },
+    {
+      "address": 57344,
+      "file": "start.bin"
+    },
+    {
+      "address": 65536,
+      "file": "pony.bin"
+    }
+  ]
+}
