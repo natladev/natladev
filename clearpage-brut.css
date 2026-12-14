@@ -611,13 +611,23 @@ h1 .anchor, h2 .anchor, h3 .anchor { font-weight: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .cp-brut .new-tabs button:hover { transform: none; } }
 
-/* The readers' card under Markus: same box, lilac pill */
-.cp-brut .readers-card { margin-top: 1.75rem; background: var(--cp-peach); color: var(--cp-ink-fixed); }
+/* Two gold sparkles beside "Made better, together"; decoration only */
+.cp-brut .together-title { position: relative; width: fit-content; max-width: 100%; }
+.cp-brut .together-stars { position: absolute; top: -0.4rem; right: -4.25rem; width: 3.75rem; height: 3.5rem; pointer-events: none; color: #f0cf7e; }
+:root[data-theme="light"] .cp-brut .together-stars { color: #d9a93a; }
+.cp-brut .together-stars svg { position: absolute; fill: currentColor; }
+.cp-brut .together-stars .ts-big { width: 1.9rem; left: 0.4rem; top: 0.2rem; transform: rotate(14deg); }
+.cp-brut .together-stars .ts-small { width: 0.95rem; left: 2.6rem; top: 1.9rem; transform: rotate(-10deg); }
+@media (max-width: 600px) { .cp-brut .together-stars { right: -0.5rem; top: -2.4rem; } }
+
+/* The co-creators' card, above Markus: same box, peach */
+.cp-brut .readers-card + .redesign-card { margin-top: 1.75rem; }
+.cp-brut .readers-card { background: var(--cp-peach); color: var(--cp-ink-fixed); }
 .cp-brut .readers-card h3 { color: var(--cp-ink-fixed); font-weight: 800; }
 .cp-brut .readers-card p { color: #3d3a36; }
 .cp-brut .readers-card .team-role { background: #ffffff; color: var(--cp-ink-fixed); }
-.cp-brut .readers-card .team-role span[aria-hidden] { color: #c0392b; }
-.cp-brut .readers-card { align-items: flex-start; }
+/* The heart after "with all my heart", outside the translated text so every language keeps it; silent for screen readers */
+.cp-brut .readers-card p[data-i18n="cp.readers.p"]::after { content: "\00a0\2665"; content: "\00a0\2665" / ""; color: #c0392b; }
 .cp-brut .readers-photo { width: 180px; height: 180px; background: #fff; }
 @media (max-width: 600px) { .cp-brut .readers-photo { width: 132px; height: 132px; } }
 .cp-brut .readers-ideas-h { margin: 0.25rem 0 0.6rem; font-weight: 800; font-size: 0.95rem; color: var(--cp-ink-fixed) !important; }
